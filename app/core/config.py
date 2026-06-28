@@ -1,0 +1,26 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
+
+current_dir = Path(__file__).resolve().parent
+app_dir = Path(current_dir).resolve().parent
+project_dir = Path(app_dir).resolve().parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=project_dir / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    database_url: str
+    
+    jwt_access_secret: str
+    jwt_refresh_secret: str
+    jwt_algorithm: str = "HS256"
+
+    access_token_expire_minutes: int
+    refresh_token_expire_days: int
+
+settings = Settings()
