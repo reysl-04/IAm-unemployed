@@ -49,5 +49,5 @@ def create_refresh_token(user_id: int):
 def decode_access_token(token: str):
     return jwt.decode(token, settings.jwt_access_secret, algorithms=[settings.jwt_algorithm])
 
-def decode_regresh_token(token: str):
+def decode_refresh_token(token: str):
     return jwt.decode(token, settings.jwt_refresh_secret, algorithms=[settings.jwt_algorithm])
