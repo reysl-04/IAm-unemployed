@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.users.models import User
@@ -6,6 +6,16 @@ from app.modules.users.models import User
 async def get_by_id(db: AsyncSession, user_id: int) -> User | None:
     result = await db.execute(select(User).where(User.id == user_id))
     return result.scalar_one_or_none()
+
+# Important tp verify account during log-in
+async def get_by_email(db: AsyncSession, email: str) -> User | None:
+    result = await db.execute(select(User).where(User.email == email))
+    return result.scalar_one_or_none()
+
+# Important to check email duplication
+async def email_exists(db: AsyncSession, email: str) -> bool:
+    result = await db.execute(select(exists(User).where(User.email == email)))
+    return result.scalar_one()
 
 async def create_user(db: AsyncSession, name: str, email:str, password_hash: str) -> User:
     user = User(name=name, email=email, password_hash=password_hash)
