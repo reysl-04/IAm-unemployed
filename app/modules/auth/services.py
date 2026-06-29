@@ -57,7 +57,7 @@ async def login(db: AsyncSession, email: str, password: str) -> TokenResponse:
     tokens = await _issue_tokens(db, user.id)
     return tokens
 
-async def refresh(db: AsyncSession, refresh_token) -> TokenResponse:
+async def refresh(db: AsyncSession, refresh_token: str) -> TokenResponse:
     invalid_token = HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="invalid or expired refresh token"
