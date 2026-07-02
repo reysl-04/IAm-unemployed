@@ -29,5 +29,6 @@ class Settings(BaseSettings):
     r2_bucket_name: str
     r2_endpoint_url: str
 
+    presigned_url_expiration: int
 
 settings = Settings()
