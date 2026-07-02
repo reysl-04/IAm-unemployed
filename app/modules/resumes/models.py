@@ -26,8 +26,25 @@ class Resume(Base):
         "ResumeExtraction", back_populates="resume", uselist=False
     )
 
+
+
 class ResumeExtraction(Base):
     __tablename__ = "resume_extraction"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    resume_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("resume.id", ondelete="CASCADE"), nullable=False, unique=True)
+    resume_id: Mapped[int] = mapped_column(
+        BigInteger, 
+        ForeignKey("resume.id", ondelete="CASCADE"), 
+        nullable=False,
+        unique=True)
+    raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # AI structured output
+    structured_profile: Mapped[dict | None] = mapped_column(JSONB,  nullable=True)
+
+    status: Mapped[int] = mapped_column(String(24), nullable=False, default="pending")
+
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
+
+    resume: Mapped["Resume"] = relationship("Resume", back_populates="extraction")
