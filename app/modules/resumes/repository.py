@@ -1,0 +1,55 @@
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.modules.resumes.models import Resume, ResumeExtraction
+
+async def create(db: AsyncSession, user_id: int, storage_key: str, filename: str) -> Resume:
+    resume = Resume(
+        user_id=user_id,
+        storage_key=storage_key,
+        filename=filename
+    )
+
+    db.add(resume)
+    await db.commit()
+    await db.refresh(resume)
+    return resume
+
+async def get_by_id(db: AsyncSession, resume_id: int) -> Resume | None:
+    result = await db.execute(
+        select(Resume)
+        .where(Resume.id == resume_id)
+        .options(selectinload(Resume.extraction))
+    )
+    return result.scalar_one_or_none()
+
+
+async def get_all_for_user(db: AsyncSession, user_id: int) -> list[Resume]:
+    result = await db.execute(
+        select(Resume)
+        .where(Resume.user_id == user_id)
+        .options(selectinload(Resume.extraction))
+        .order_by(Resume.created_at.desc())
+    )
+    return list(result.scalars().all())
+
+# Executes on resume upload
+async def create_extraction(db: AsyncSession, resume_id: int) -> ResumeExtraction:
+    extraction = ResumeExtraction(resume_id=resume_id, status="pending")
+    db.add(extraction)
+    await db.commit()
+    await db.refresh(extraction)
+    return extraction
+
+# Executes on celery job initialization
+async def update_extraction_status(db: AsyncSession, resume_id: int, status: str) -> None:
+    result = await db.execute(
+        select(ResumeExtraction)
+        .where(ResumeExtraction.resume_id == resume_id)
+    )
+
+    extraction = result.scalar_one_or_none()
+    if extraction is not None:
+        extraction.status = status
+        await db.commit()
