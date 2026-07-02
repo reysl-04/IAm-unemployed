@@ -34,7 +34,7 @@ class ResumeExtraction(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     resume_id: Mapped[int] = mapped_column(
         BigInteger, 
-        ForeignKey("resume.id", ondelete="CASCADE"), 
+        ForeignKey("resumes.id", ondelete="CASCADE"), 
         nullable=False,
         unique=True)
     raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
