@@ -17,7 +17,7 @@ _r2_client = boto3.client(
 PRESIGNED_URL_EXPIRATION = settings.presigned_url_expiration
 
 # R2 object key for resume upload
-def generate_upload_key(user_id: str, filename: str) -> str:
+def generate_upload_key(user_id: int, filename: str) -> str:
     unique_id = uuid.uuid4()
     upload_key = f"resumes/{user_id}/{unique_id}/{filename}"
     return upload_key
