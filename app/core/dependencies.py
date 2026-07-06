@@ -42,7 +42,7 @@ async def get_current_user(
     if user_id is None:
         raise credential_error
     
-    user = await user_repository.get_by_id(db, user_id)
+    user = await user_repository.get_by_id(db, int(user_id))
     if user is None:
         raise credential_error
     
