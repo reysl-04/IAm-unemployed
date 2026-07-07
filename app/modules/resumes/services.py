@@ -56,7 +56,7 @@ async def get_resume(db: AsyncSession, resume_id: int, requesting_user_id: int) 
     
     resume = await repository.get_by_id(db, resume_id)
 
-    if resume_id is None:
+    if resume is None:
         raise NotFoundError
 
     if resume.user_id != requesting_user_id: # type: ignore

@@ -32,6 +32,22 @@ async def request_upload_url(
         file_size=file_size,
     )
 
+@router.get("", response_model=list[ResumePublic])
+async def list_resumes(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+) -> list[ResumePublic]:
+    return await services.list_resumes(db, current_user.id)
+
+
+@router.get("/{resume_id}", response_model=ResumeWithDownloadUrl)
+async def get_resume(
+    resume_id: int,
+    current_user: User =Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+) -> ResumeWithDownloadUrl:
+    return await services.get_resume(db, resume_id, current_user.id)
+
 @router.post("/{resume_id}/confirm", status_code=204)
 async def confirm_upload(
     resume_id: int,
@@ -41,21 +57,3 @@ async def confirm_upload(
     await services.get_resume(db, resume_id, current_user.id)
     # Celery Job here
     return None
-
-
-@router.get("", response_model=list[ResumePublic])
-async def list_resumes(
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db)
-) -> list[ResumePublic]:
-    return await services.list_resumes(db, current_user.id)
-
-
-@router.get("{resume_id}", response_model=ResumeWithDownloadUrl)
-async def get_resume(
-    resume_id: int,
-    current_user: User =Depends(get_current_user),
-    db: AsyncSession = Depends(get_db)
-) -> ResumeWithDownloadUrl:
-    return await services.get_resume(db, resume_id, current_user.id)
-    
