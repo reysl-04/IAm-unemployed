@@ -4,14 +4,13 @@ from arq import cron
 from arq.connections import RedisSettings
 from sqlalchemy import select
 
-# Adjust these imports to match your actual paths.
 from app.core.config import settings
 from app.core.database import AsyncSessionlocal
 from app.core.embeddings import embed_texts
 
-from models import Job
-from repository import upsert_jobs
-from services import AdzunaAdapter, AIDevJobsAdapter, RemoteOKAdapter
+from app.modules.jobs.models import Job
+from app.modules.jobs.repository import upsert_jobs
+from app.modules.jobs.services import AdzunaAdapter, AIDevJobsAdapter, RemoteOKAdapter
 
 _TAG_RE = re.compile(r"<[^>]+>")
 
@@ -75,9 +74,9 @@ class WorkerSettings:
         backfill_job_embeddings,
     ]
     cron_jobs = [
-        cron(ingest_remoteok, hour={6, 18}, minute=0),
-        cron(ingest_adzuna, hour={6, 18}, minute=30),
-        cron(ingest_ai_dev_jobs, hour={6, 18}, minute=45),
+        cron(ingest_remoteok, hour={12}, minute=0),
+        cron(ingest_adzuna, hour={12}, minute=30),
+        cron(ingest_ai_dev_jobs, hour={12}, minute=45),
 
         cron(backfill_job_embeddings, minute={0, 30}),
     ]

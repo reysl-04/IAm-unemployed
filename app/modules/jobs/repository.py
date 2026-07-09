@@ -1,10 +1,37 @@
 import hashlib
+from datetime import datetime
 
-from sqlalchemy import select, update
+from sqlalchemy import select, tuple_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models import Job
-from schemas import NormalizedJob
+from app.modules.jobs.models import Job
+from app.modules.jobs.schemas import NormalizedJob
+
+
+async def get_active_job(session: AsyncSession, job_id: int) -> Job | None:
+    job = await session.get(Job, job_id)
+    if job is None or not job.is_active:
+        return None
+    return job
+
+
+async def list_active_jobs(
+    session: AsyncSession,
+    *,
+    limit: int,
+    cursor: tuple[datetime, int] | None = None,
+) -> list[Job]:
+    stmt = select(Job).where(Job.is_active.is_(True))
+
+    if cursor is not None:
+        # Keyset: resume strictly after the last (last_seen_at, id) we returned.
+        # The row-value compare matches the (last_seen_at DESC, id DESC) ordering.
+        stmt = stmt.where(tuple_(Job.last_seen_at, Job.id) < cursor)
+
+    stmt = stmt.order_by(Job.last_seen_at.desc(), Job.id.desc()).limit(limit)
+
+    result = await session.execute(stmt)
+    return list(result.scalars().all())
 
 def _content_hash(job:NormalizedJob) -> str:
     payload = "|".join(

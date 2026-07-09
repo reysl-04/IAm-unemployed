@@ -13,7 +13,9 @@ class Job(Base):
     __tablename__ = "jobs"
     __table_args__ = (
         UniqueConstraint("source", "external_id", name="uq_jobs_source_external_id"),
-        Index("ix_jobs_source_activate", "source", "is_active")
+        Index("ix_jobs_source_activate", "source", "is_active"),
+        # Serves the public feed: WHERE is_active ORDER BY last_seen_at DESC.
+        Index("ix_jobs_active_last_seen", "is_active", "last_seen_at"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

@@ -1,9 +1,52 @@
+import base64
+import json
 from abc import ABC, abstractmethod
 from datetime import datetime
 
 import httpx
+from fastapi import HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from .schemas import NormalizedJob
+from . import repository
+from .models import Job
+from .schemas import JobList, JobOut, NormalizedJob
+
+
+def _encode_cursor(job: Job) -> str:
+    """Opaque token for the last row on a page: (last_seen_at, id)."""
+    raw = json.dumps([job.last_seen_at.isoformat(), job.id])
+    return base64.urlsafe_b64encode(raw.encode()).decode()
+
+
+def _decode_cursor(token: str) -> tuple[datetime, int]:
+    try:
+        raw = base64.urlsafe_b64decode(token.encode()).decode()
+        ts_str, job_id = json.loads(raw)
+        return datetime.fromisoformat(ts_str), int(job_id)
+    except (ValueError, TypeError, json.JSONDecodeError):
+        raise HTTPException(status_code=400, detail="Invalid cursor")
+
+
+async def list_jobs(
+    session: AsyncSession, *, limit: int, cursor: str | None = None
+) -> JobList:
+    decoded = _decode_cursor(cursor) if cursor else None
+    rows = await repository.list_active_jobs(session, limit=limit, cursor=decoded)
+
+    # Encode the cursor from the raw ORM row (needs last_seen_at + id) before
+    # converting. A full page means there may be more; a short page is the end.
+    next_cursor = _encode_cursor(rows[-1]) if len(rows) == limit else None
+    return JobList(
+        jobs=[JobOut.model_validate(row) for row in rows],
+        next_cursor=next_cursor,
+    )
+
+
+async def get_job(session: AsyncSession, job_id: int) -> JobOut:
+    job = await repository.get_active_job(session, job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return JobOut.model_validate(job)
 
 
 class JobSourceAdapter(ABC):

@@ -16,7 +16,7 @@ class NormalizedJob(BaseModel):
     source_updated_at: datetime | None = None
     raw_payload: dict
 
-class JobOut(BaseException):
+class JobOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -26,7 +26,12 @@ class JobOut(BaseException):
     location: str | None
     description: str | None
     url: str
-    
+
     salary_min: int | None
     salary_max: int | None
     last_seen_at: datetime
+
+
+class JobList(BaseModel):
+    jobs: list[JobOut]
+    next_cursor: str | None = None
