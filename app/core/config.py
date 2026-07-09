@@ -31,4 +31,15 @@ class Settings(BaseSettings):
 
     presigned_url_expiration: int
 
+    redis_url: str
+    voyage_api_key: str
+    groq_api_key: str
+
+    ai_dev_jobs_api_key: str
+
+    adzuna_app_id: str
+    adzuna_app_key: str
+    adzuna_countries: list[str]
+
+
 settings = Settings()
