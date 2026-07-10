@@ -4,6 +4,8 @@ from sqlalchemy import BigInteger, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from pgvector.sqlalchemy import Vector
+
 from app.core.database import Base
 
 class Resume(Base):
@@ -41,6 +43,8 @@ class ResumeExtraction(Base):
 
     # AI structured output
     structured_profile: Mapped[dict | None] = mapped_column(JSONB,  nullable=True)
+
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(1024), nullable=True)
 
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="pending")
 

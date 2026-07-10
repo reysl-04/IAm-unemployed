@@ -2,6 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
+from app.modules.jobs.schemas import JobOut
+
 
 class PresignedUploadResponse(BaseModel):
     resume_id: int
@@ -29,6 +31,11 @@ class ResumePublic(BaseModel):
     extraction: ResumeExtractionPublic | None = None
  
  
-class ResumeWithDownloadUrl(ResumePublic): 
+class ResumeWithDownloadUrl(ResumePublic):
     download_url: str
+
+
+class JobMatch(BaseModel):
+    job: JobOut
+    score: float
  
