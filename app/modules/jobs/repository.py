@@ -33,6 +33,21 @@ async def list_active_jobs(
     result = await session.execute(stmt)
     return list(result.scalars().all())
 
+
+async def match_jobs_by_embedding(
+    session: AsyncSession, embedding: list[float], limit: int
+) -> list[tuple[Job, float]]:
+    """Return the active jobs nearest to `embedding` by cosine distance, closest first."""
+    distance = Job.embedding.cosine_distance(embedding).label("distance")
+    stmt = (
+        select(Job, distance)
+        .where(Job.is_active.is_(True), Job.embedding.is_not(None))
+        .order_by(distance)
+        .limit(limit)
+    )
+    result = await session.execute(stmt)
+    return [(row.Job, row.distance) for row in result]
+
 def _content_hash(job:NormalizedJob) -> str:
     payload = "|".join(
         [

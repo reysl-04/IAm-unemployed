@@ -11,6 +11,7 @@ from app.core.embeddings import embed_texts
 from app.modules.jobs.models import Job
 from app.modules.jobs.repository import upsert_jobs
 from app.modules.jobs.services import AdzunaAdapter, AIDevJobsAdapter, RemoteOKAdapter
+from app.modules.resumes.tasks import process_resume
 
 _TAG_RE = re.compile(r"<[^>]+>")
 
@@ -72,6 +73,7 @@ class WorkerSettings:
         ingest_adzuna,
         ingest_ai_dev_jobs,
         backfill_job_embeddings,
+        process_resume,
     ]
     cron_jobs = [
         cron(ingest_remoteok, hour={12}, minute=0),

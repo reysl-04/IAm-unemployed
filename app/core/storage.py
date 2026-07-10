@@ -38,6 +38,10 @@ def create_presigned_upload_url(key: str) -> str:
         ExpiresIn=PRESIGNED_URL_EXPIRATION
     )
 
+def download_bytes(key: str) -> bytes:
+    response = _r2_client.get_object(Bucket=settings.r2_bucket_name, Key=key)
+    return response["Body"].read()
+
 def create_presigned_download_url(key: str) -> str:
     return _r2_client.generate_presigned_url(
         "get_object",

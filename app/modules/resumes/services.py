@@ -2,8 +2,11 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import storage
+from app.modules.jobs import repository as jobs_repository
+from app.modules.jobs.schemas import JobOut
 from app.modules.resumes import repository
 from app.modules.resumes.schemas import (
+    JobMatch,
     PresignedUploadResponse,
     ResumePublic,
     ResumeWithDownloadUrl
@@ -72,3 +75,26 @@ async def get_resume(db: AsyncSession, resume_id: int, requesting_user_id: int) 
 async def list_resumes(db: AsyncSession, user_id: int) -> list[ResumePublic]:
     resumes = await repository.get_all_for_user(db, user_id)
     return [ResumePublic.model_validate(r) for r in resumes]
+
+
+async def get_matches(
+    db: AsyncSession, resume_id: int, requesting_user_id: int, limit: int = 20
+) -> list[JobMatch]:
+    resume = await repository.get_by_id(db, resume_id)
+    if resume is None or resume.user_id != requesting_user_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Resume not found"
+        )
+
+    extraction = resume.extraction
+    if extraction is None or extraction.embedding is None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Resume is not processed yet",
+        )
+
+    rows = await jobs_repository.match_jobs_by_embedding(db, extraction.embedding, limit)
+    return [
+        JobMatch(job=JobOut.model_validate(job), score=float(1 - distance))
+        for job, distance in rows
+    ]

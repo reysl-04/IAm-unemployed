@@ -1,5 +1,6 @@
 import jwt
-from fastapi import Depends, HTTPException, status
+from arq import ArqRedis
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,6 +11,10 @@ from app.modules.users import repository as user_repository
 from app.modules.users.models import User
 
 bearer_schema = HTTPBearer()
+
+
+def get_arq_pool(request: Request) -> ArqRedis:
+    return request.app.state.arq
 
 async def get_current_user(
         credentials: HTTPAuthorizationCredentials = Depends(bearer_schema),

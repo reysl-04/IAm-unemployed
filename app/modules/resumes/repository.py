@@ -42,7 +42,7 @@ async def create_extraction(db: AsyncSession, resume_id: int) -> ResumeExtractio
     await db.refresh(extraction)
     return extraction
 
-# Executes on celery job initialization
+# Executes on arq job initialization
 async def update_extraction_status(db: AsyncSession, resume_id: int, status: str) -> None:
     result = await db.execute(
         select(ResumeExtraction)
@@ -52,4 +52,26 @@ async def update_extraction_status(db: AsyncSession, resume_id: int, status: str
     extraction = result.scalar_one_or_none()
     if extraction is not None:
         extraction.status = status
+        await db.commit()
+
+
+# Executes when the arq worker finishes processing a resume
+async def save_extraction_result(
+    db: AsyncSession,
+    resume_id: int,
+    raw_text: str,
+    structured_profile: dict,
+    embedding: list[float],
+) -> None:
+    result = await db.execute(
+        select(ResumeExtraction)
+        .where(ResumeExtraction.resume_id == resume_id)
+    )
+
+    extraction = result.scalar_one_or_none()
+    if extraction is not None:
+        extraction.raw_text = raw_text
+        extraction.structured_profile = structured_profile
+        extraction.embedding = embedding
+        extraction.status = "done"
         await db.commit()
