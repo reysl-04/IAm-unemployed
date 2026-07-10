@@ -3,6 +3,7 @@ import logging
 from app.core import llm, pdf, storage
 from app.core.database import AsyncSessionlocal
 from app.core.embeddings import embed_texts
+from app.modules.matches import services as matches_service
 from app.modules.resumes import repository
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,10 @@ async def process_resume(ctx, resume_id: int) -> None:
 
             profile_text = _profile_to_text(profile, raw_text)
             embedding = (await embed_texts([profile_text], input_type="query"))[0]
+
+            # Store the match snapshot BEFORE marking done, so a client that sees
+            # status="done" and reads /matches never hits an empty snapshot.
+            await matches_service.generate_matches(db, resume_id, embedding)
 
             await repository.save_extraction_result(
                 db, resume_id, raw_text, profile, embedding

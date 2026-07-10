@@ -27,12 +27,28 @@ services:
       timeout: 5s
       retries: 5
 
-  worker:
-    build:
+  api:
+    build: 
       context: .
       dockerfile: Dockerfile
-    container_name: iam-unemployed-worker
-    command: uv run arq app.modules.jobs.tasks.tasks.WorkerSettings
+    image: iam-unemployed-api:latest
+    command: uvicorn app.main:app --host 0.0.0.0
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+
+  worker:
+    image: iam-unemployed-api:latest
+    command: arq app.modules.jobs.tasks.tasks.WorkerSettings
     env_file: .env
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -42,8 +58,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-
-
 
 volumes:
   pg_data:
