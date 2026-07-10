@@ -2,7 +2,12 @@ import asyncio
 from typing import Literal, cast
 
 from voyageai.client_async import AsyncClient
-from voyageai.error import RateLimitError
+from voyageai.error import (
+    APIConnectionError,
+    RateLimitError,
+    ServerError,
+    ServiceUnavailableError,
+)
 
 from app.core.config import settings
 
@@ -10,6 +15,16 @@ VOYAGE_MODEL = "voyage-4"
 MAX_BATCH_SIZE = 15       # keep one request under the free-tier 10K TPM
 BASE_BACKOFF = 30.0       # free tier resets per minute
 MAX_RETRIES = 6
+
+# Transient failures worth waiting out and retrying. Permanent errors
+# (AuthenticationError, InvalidRequestError, ...) are intentionally NOT here —
+# retrying a bad key or malformed request just wastes time.
+_RETRYABLE_ERRORS = (
+    RateLimitError,
+    APIConnectionError,
+    ServiceUnavailableError,
+    ServerError,
+)
 
 _client = AsyncClient(api_key=settings.voyage_api_key, max_retries=5)
 
@@ -29,9 +44,11 @@ async def _embed_with_retry(
                 batch, model=VOYAGE_MODEL, input_type=input_type, output_dtype="float"
             )
             return cast(list[list[float]], result.embeddings)
-        except RateLimitError:
+        except _RETRYABLE_ERRORS as exc:
             if attempt == MAX_RETRIES:
-                raise EmbeddingError("Voyage rate limit: retries exhausted")
+                raise EmbeddingError(
+                    f"Voyage embedding failed after {MAX_RETRIES} retries: {exc}"
+                ) from exc
             await asyncio.sleep(backoff)
             backoff = min(backoff * 2, 120)   # exponential, capped at 2 min
 
