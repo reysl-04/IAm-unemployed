@@ -42,4 +42,4 @@ class Settings(BaseSettings):
     adzuna_countries: list[str]
 
 
-settings = Settings()
+settings = Settings() # type: ignore
