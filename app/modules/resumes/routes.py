@@ -55,5 +55,4 @@ async def confirm_upload(
     db: AsyncSession = Depends(get_db)
 ) -> None:
     await services.get_resume(db, resume_id, current_user.id)
-    # Celery Job here
     return None
