@@ -1,3 +1,5 @@
+from app.core.rate_limit import limiter
+
 REGISTER = {"name": "Alice", "email": "alice@example.com", "password": "supersecret"}
 
 
@@ -49,3 +51,17 @@ async def test_login_rejects_wrong_password(client):
     )
 
     assert resp.status_code == 401
+
+
+async def test_login_is_rate_limited(client):
+    limiter.enabled = True  # re-enable just for this test (disabled globally in conftest)
+    try:
+        body = {"email": "nobody@example.com", "password": "wrongpassword"}
+        statuses = [
+            (await client.post("/auth/login", json=body)).status_code for _ in range(6)
+        ]
+    finally:
+        limiter.enabled = False
+
+    assert statuses[:5] == [401, 401, 401, 401, 401]  # first 5 reach the endpoint
+    assert statuses[5] == 429  # 6th trips the limiter

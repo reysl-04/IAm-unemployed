@@ -9,12 +9,16 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.core.config import settings
 from app.core.database import Base, get_db
+from app.core.rate_limit import limiter
 from app.main import app as fastapi_app  # aliased: `import app.modules...` below rebinds bare `app`
 
 import app.modules.users.models      # noqa: F401
 import app.modules.resumes.models    # noqa: F401
 import app.modules.jobs.models       # noqa: F401
 import app.modules.matches.models    # noqa: F401
+
+# Rate limiting is disabled in tests so it doesn't interfere; test_login_is_rate_limited re-enables it.
+limiter.enabled = False
 
 # Separate test database
 _base_url = make_url(settings.database_url)
