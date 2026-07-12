@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # A throwaway Postgres (with pgvector) that lives only for this job.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # The app's config requires all of these to even import. Only DATABASE_URL is
+    # "real" (points at the Postgres above); the rest are dummies because tests
+    # never make real external calls — the clients are only constructed.
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/iam_unemployed
+      REDIS_URL: redis://localhost:6379/0
+      JWT_ACCESS_SECRET: test-access-secret
+      JWT_REFRESH_SECRET: test-refresh-secret
+      ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+      REFRESH_TOKEN_EXPIRE_DAYS: "7"
+      R2_ACCOUNT_ID: test
+      R2_ACCESS_KEY_ID: test
+      R2_SECRET_ACCESS_KEY: test
+      R2_BUCKET_NAME: test
+      R2_ENDPOINT_URL: https://example.com
+      PRESIGNED_URL_EXPIRATION: "3600"
+      VOYAGE_API_KEY: test
+      GROQ_API_KEY: test
+      AI_DEV_JOBS_API_KEY: test
+      ADZUNA_APP_ID: test
+      ADZUNA_APP_KEY: test
+      ADZUNA_COUNTRIES: '["us"]'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run tests
+        run: uv run pytest -v
