@@ -75,6 +75,7 @@ def _apply_fields(row: Job, job: NormalizedJob, content_hash: str) -> None:
     row.source_updated_at = job.source_updated_at
     row.is_active = True
 
+# FIX: N + 1 DB problem
 async def upsert_jobs(session: AsyncSession, source: str, jobs: list[NormalizedJob]) -> None:
     seen_external_ids: set[str] = set()
 
