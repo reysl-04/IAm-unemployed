@@ -2,12 +2,14 @@ import asyncio
 
 import pytest
 import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.core.config import settings
-from app.core.database import Base
+from app.core.database import Base, get_db
+from app.main import app as fastapi_app  # aliased: `import app.modules...` below rebinds bare `app`
 
 import app.modules.users.models      # noqa: F401
 import app.modules.resumes.models    # noqa: F401
@@ -67,3 +69,13 @@ async def worker_sessionmaker():
     engine = create_async_engine(TEST_DATABASE_URL)
     yield async_sessionmaker(engine, expire_on_commit=False)
     await engine.dispose()
+
+
+@pytest_asyncio.fixture
+async def client(db_session):
+    """Drives the real FastAPI app in-process (no network) with get_db pointed at the test session."""
+    fastapi_app.dependency_overrides[get_db] = lambda: db_session
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        yield ac
+    fastapi_app.dependency_overrides.clear()
