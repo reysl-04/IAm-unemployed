@@ -59,3 +59,11 @@ async def db_session():
         tables = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
         await conn.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
     await engine.dispose()
+
+
+@pytest_asyncio.fixture
+async def worker_sessionmaker():
+    """A sessionmaker on the test DB, for code that opens its own session (the arq worker)."""
+    engine = create_async_engine(TEST_DATABASE_URL)
+    yield async_sessionmaker(engine, expire_on_commit=False)
+    await engine.dispose()
