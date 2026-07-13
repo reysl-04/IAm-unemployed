@@ -75,7 +75,7 @@ async def refresh(db: AsyncSession, refresh_token: str) -> TokenResponse:
     
     try:
         payload = decode_refresh_token(refresh_token)
-    except jwt.PyJWKError:
+    except jwt.InvalidTokenError:
         raise invalid_token
     
     if payload.get("type") != "refresh":
