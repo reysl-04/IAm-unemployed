@@ -9,12 +9,17 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.core.config import settings
 from app.core.database import Base, get_db
+from app.core.dependencies import get_arq_pool
+from app.core.rate_limit import limiter
 from app.main import app as fastapi_app  # aliased: `import app.modules...` below rebinds bare `app`
 
 import app.modules.users.models      # noqa: F401
 import app.modules.resumes.models    # noqa: F401
 import app.modules.jobs.models       # noqa: F401
 import app.modules.matches.models    # noqa: F401
+
+# Rate limiting is disabled in tests so it doesn't interfere; test_login_is_rate_limited re-enables it.
+limiter.enabled = False
 
 # Separate test database
 _base_url = make_url(settings.database_url)
@@ -40,6 +45,8 @@ async def _prepare() -> None:
     engine = create_async_engine(TEST_DATABASE_URL)
     async with engine.begin() as conn:
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        # Rebuild the schema each session so model changes (e.g. new columns) always apply.
+        await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
     await engine.dispose()
 
@@ -71,11 +78,31 @@ async def worker_sessionmaker():
     await engine.dispose()
 
 
+class _StubArqPool:
+    """Records enqueue calls instead of hitting Redis (for endpoints that queue jobs)."""
+
+    def __init__(self):
+        self.jobs = []
+
+    async def enqueue_job(self, name, *args):
+        self.jobs.append((name, args))
+
+
 @pytest_asyncio.fixture
 async def client(db_session):
-    """Drives the real FastAPI app in-process (no network) with get_db pointed at the test session."""
+    """Drives the real FastAPI app in-process (no network); DB + arq pool point at test doubles."""
     fastapi_app.dependency_overrides[get_db] = lambda: db_session
+    fastapi_app.dependency_overrides[get_arq_pool] = lambda: _StubArqPool()
     transport = ASGITransport(app=fastapi_app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
     fastapi_app.dependency_overrides.clear()
+
+
+@pytest_asyncio.fixture
+async def arq_stub():
+    """A stable stub arq pool you can assert against; overrides the client's throwaway one."""
+    stub = _StubArqPool()
+    fastapi_app.dependency_overrides[get_arq_pool] = lambda: stub
+    yield stub
+    fastapi_app.dependency_overrides.pop(get_arq_pool, None)

@@ -10,6 +10,7 @@ from app.core.embeddings import embed_texts
 
 from app.modules.jobs.models import Job
 from app.modules.jobs.repository import upsert_jobs
+from app.modules.auth.tasks import send_verification_email
 from app.modules.jobs.services import AdzunaAdapter, AIDevJobsAdapter, RemoteOKAdapter
 from app.modules.resumes.tasks import process_resume
 
@@ -74,6 +75,7 @@ class WorkerSettings:
         ingest_ai_dev_jobs,
         backfill_job_embeddings,
         process_resume,
+        send_verification_email,
     ]
     cron_jobs = [
         cron(ingest_remoteok, hour={12}, minute=0),
