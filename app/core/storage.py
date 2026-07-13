@@ -55,5 +55,5 @@ def create_presigned_download_url(key: str) -> str:
 def delete_object(key: str) -> None:
     _r2_client.delete_object(
         Bucket=settings.r2_bucket_name,
-        key=key
+        Key=key
     )
