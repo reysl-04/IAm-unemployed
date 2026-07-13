@@ -41,5 +41,7 @@ class Settings(BaseSettings):
     adzuna_app_key: str
     adzuna_countries: list[str]
 
+    cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+
 
 settings = Settings() # type: ignore
