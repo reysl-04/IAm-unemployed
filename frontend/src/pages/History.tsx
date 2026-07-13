@@ -23,6 +23,7 @@ export default function History() {
   const [loading, setLoading] = useState(true);
   const [openId, setOpenId] = useState<number | null>(null);
   const [matches, setMatches] = useState<Match[]>([]);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -42,6 +43,19 @@ export default function History() {
     setMatches([]);
     const resp = await apiFetch(`/resumes/${id}/matches`);
     if (resp.ok) setMatches(await resp.json());
+  }
+
+  async function deleteResume(id: number) {
+    if (!window.confirm("Delete this resume and its matches? This cannot be undone.")) return;
+    setDeletingId(id);
+    const resp = await apiFetch(`/resumes/${id}`, { method: "DELETE" });
+    setDeletingId(null);
+    if (resp.ok) {
+      setResumes((prev) => prev.filter((r) => r.id !== id));
+      if (openId === id) setOpenId(null);
+    } else {
+      window.alert("Could not delete the resume. Please try again.");
+    }
   }
 
   return (
@@ -91,6 +105,13 @@ export default function History() {
                         {openId === r.id ? "Hide" : "View matches"}
                       </button>
                     )}
+                    <button
+                      onClick={() => deleteResume(r.id)}
+                      disabled={deletingId === r.id}
+                      className="text-sm font-medium text-slate-400 hover:text-red-600 disabled:opacity-50"
+                    >
+                      {deletingId === r.id ? "Deleting…" : "Delete"}
+                    </button>
                   </div>
                 </div>
 
