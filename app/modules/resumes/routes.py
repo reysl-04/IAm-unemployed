@@ -60,3 +60,13 @@ async def confirm_upload(
     await services.get_resume(db, resume_id, current_user.id)
     await arq.enqueue_job("process_resume", resume_id)
     return None
+
+
+@router.delete("/{resume_id}", status_code=204)
+async def delete_resume(
+    resume_id: int,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    await services.delete_resume(db, resume_id, current_user.id)
+    return None
