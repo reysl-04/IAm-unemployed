@@ -40,7 +40,7 @@ def create_refresh_token(user_id: int):
     payload = {
         "sub": str(user_id),
         "iat": now,
-        "exp": now + timedelta(minutes=settings.refresh_token_expire_days),
+        "exp": now + timedelta(days=settings.refresh_token_expire_days),
         "type": "refresh",
         "jti": secrets.token_hex(16)
     }
