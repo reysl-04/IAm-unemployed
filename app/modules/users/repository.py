@@ -40,3 +40,9 @@ async def update_rt_hash(db: AsyncSession, user_id: int, rt_hash: str | None) ->
     if user:
         user.rt_hash = rt_hash
         await db.commit()
+
+async def mark_verified(db: AsyncSession, user_id: int) -> None:
+    user = await get_by_id(db, user_id)
+    if user:
+        user.is_verified = True
+        await db.commit()

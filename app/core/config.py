@@ -43,5 +43,9 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
 
+    resend_api_key: str = ""  # set in .env to actually send email
+    email_from: str = "onboarding@resend.dev"
+    app_base_url: str = "http://localhost:8000"
+
 
 settings = Settings() # type: ignore

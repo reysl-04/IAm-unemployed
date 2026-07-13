@@ -51,3 +51,17 @@ def decode_access_token(token: str):
 
 def decode_refresh_token(token: str):
     return jwt.decode(token, settings.jwt_refresh_secret, algorithms=[settings.jwt_algorithm])
+
+def create_verification_token(user_id: int) -> str:
+    now = datetime.now(timezone.utc)
+    payload = {
+        "sub": str(user_id),
+        "iat": now,
+        "exp": now + timedelta(hours=24),
+        "type": "verify",
+        "jti": secrets.token_hex(16),
+    }
+    return jwt.encode(payload, settings.jwt_access_secret, algorithm=settings.jwt_algorithm)
+
+def decode_verification_token(token: str):
+    return jwt.decode(token, settings.jwt_access_secret, algorithms=[settings.jwt_algorithm])

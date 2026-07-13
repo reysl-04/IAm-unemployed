@@ -23,9 +23,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
 
-    # The app's config requires all of these to even import. Only DATABASE_URL is
-    # "real" (points at the Postgres above); the rest are dummies because tests
-    # never make real external calls — the clients are only constructed.
+
     env:
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/iam_unemployed
       REDIS_URL: redis://localhost:6379/0
@@ -45,6 +43,7 @@ jobs:
       ADZUNA_APP_ID: test
       ADZUNA_APP_KEY: test
       ADZUNA_COUNTRIES: '["us"]'
+      RESEND_API_KEY: test
 
     steps:
       - uses: actions/checkout@v4
