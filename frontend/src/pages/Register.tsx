@@ -44,9 +44,9 @@ export default function Register() {
       </form>
       {message && <p className="mt-4 text-sm text-green-600">{message}</p>}
       {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
-      <p className="mt-6 text-sm text-gray-500 text-center">
+      <p className="mt-6 text-sm text-slate-500 text-center">
         Already have an account?{" "}
-        <Link to="/login" className="text-indigo-600 hover:underline">
+        <Link to="/login" className="text-teal-700 hover:underline">
           Log in
         </Link>
       </p>

@@ -45,9 +45,9 @@ export default function Login() {
         <SubmitButton loading={loading}>Log in</SubmitButton>
       </form>
       {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
-      <p className="mt-6 text-sm text-gray-500 text-center">
+      <p className="mt-6 text-sm text-slate-500 text-center">
         No account?{" "}
-        <Link to="/register" className="text-indigo-600 hover:underline">
+        <Link to="/register" className="text-teal-700 hover:underline">
           Sign up
         </Link>
       </p>

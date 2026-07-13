@@ -35,11 +35,11 @@ export default function VerifyEmail() {
 
   return (
     <AuthLayout title="Email verification">
-      {status === "loading" && <p className="text-gray-500">Verifying…</p>}
+      {status === "loading" && <p className="text-slate-500">Verifying…</p>}
       {status === "ok" && <p className="text-green-600">{message}</p>}
       {status === "error" && <p className="text-red-600">{message}</p>}
-      <p className="mt-6 text-sm text-gray-500 text-center">
-        <Link to="/login" className="text-indigo-600 hover:underline">
+      <p className="mt-6 text-sm text-slate-500 text-center">
+        <Link to="/login" className="text-teal-700 hover:underline">
           Go to login
         </Link>
       </p>
