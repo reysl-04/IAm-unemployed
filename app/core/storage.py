@@ -57,3 +57,13 @@ def delete_object(key: str) -> None:
         Bucket=settings.r2_bucket_name,
         Key=key
     )
+
+def delete_objects(keys: list[str]) -> None:
+    # S3/R2 has no "delete a folder/prefix" call, but delete_objects removes up to
+    # 1000 keys per request, so batching avoids one round-trip per file.
+    for start in range(0, len(keys), 1000):
+        chunk = keys[start:start + 1000]
+        _r2_client.delete_objects(
+            Bucket=settings.r2_bucket_name,
+            Delete={"Objects": [{"Key": k} for k in chunk], "Quiet": True},
+        )
