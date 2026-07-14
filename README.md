@@ -22,6 +22,8 @@ and a test suite. Not a startup, just the real moving parts done properly.
 
 ## Demo
 <img width="894" height="739" alt="image" src="https://github.com/user-attachments/assets/6efb81e9-44fd-4013-ad2e-f06324491764" />
+<img width="902" height="756" alt="image" src="https://github.com/user-attachments/assets/65defe2e-7448-4540-ba8e-d62fb9393fea" />
+
 
 ## Architecture
 
