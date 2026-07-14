@@ -105,7 +105,7 @@ See [ADR-0001](docs/adr/0001-postgres-pgvector-for-semantic-matching.md) and
 
 Resume profiles and job postings are embedded into **1024-dimensional vectors** (Voyage). Matching
 ranks active jobs by **cosine similarity** to the resume vector using pgvector's `<=>` operator.
-Cosine compares the *direction* of two vectors (their meaning), independent of text lengtt so
+Cosine compares the *direction* of two vectors (their meaning), independent of text length so
 "built REST APIs in Python" matches "FastAPI backend engineer" despite sharing no keywords. At the
 current scale an exact scan is fine; an HNSW/IVFFlat index can be added for speed as the job pool
 grows. See [ADR-0001](docs/adr/0001-postgres-pgvector-for-semantic-matching.md).
