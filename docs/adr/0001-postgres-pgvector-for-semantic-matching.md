@@ -7,7 +7,7 @@
 
 The core feature is matching a resume to jobs by *meaning*, not shared keywords. That needs two
 things: ordinary relational data (users, resumes, jobs, matches) and **vector similarity search**
-over embeddings. An embedding is a high-dimensional vector (1024 numbers here, from Voyage) that
+over embeddings. An embedding is a high-dimensional vector (1024 numbers here, using Voyage-4 model) that
 encodes the meaning of text so that similar meanings sit close together.
 
 ## Decision
