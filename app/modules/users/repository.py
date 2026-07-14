@@ -1,4 +1,4 @@
-from sqlalchemy import select, exists
+from sqlalchemy import select, exists, delete as sa_delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.users.models import User
@@ -46,3 +46,10 @@ async def mark_verified(db: AsyncSession, user_id: int) -> None:
     if user:
         user.is_verified = True
         await db.commit()
+
+
+async def delete_user(db: AsyncSession, user_id: int) -> None:
+    # Resumes (and their extractions and matches) are removed automatically by
+    # the user_id ON DELETE CASCADE foreign keys.
+    await db.execute(sa_delete(User).where(User.id == user_id))
+    await db.commit()
