@@ -21,10 +21,7 @@ and a test suite. Not a startup, just the real moving parts done properly.
   (stored files included).
 
 ## Demo
-
-![project-demo-1](<img width="898" height="531" alt="image" src="https://github.com/user-attachments/assets/01e09a8b-2b8b-4e2c-87e3-bf3c11581ac1" />
-)![project_demo-2](<img width="888" height="531" alt="image" src="https://github.com/user-attachments/assets/45797e0d-7eb9-41c0-b194-cb506a18e390" />
-)
+<img width="894" height="739" alt="image" src="https://github.com/user-attachments/assets/6efb81e9-44fd-4013-ad2e-f06324491764" />
 
 ## Architecture
 
