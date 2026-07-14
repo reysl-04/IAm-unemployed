@@ -22,7 +22,7 @@ and a test suite. Not a startup, just the real moving parts done properly.
 
 ## Demo
 
-> _Screenshot / GIF placeholder — drop a short recording of the upload → matches flow here._
+![project-demo-1](image-1.png)![project_demo-2](image.png)
 
 ## Architecture
 
