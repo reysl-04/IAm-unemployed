@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -72,3 +74,18 @@ async def get_resume(db: AsyncSession, resume_id: int, requesting_user_id: int) 
 async def list_resumes(db: AsyncSession, user_id: int) -> list[ResumePublic]:
     resumes = await repository.get_all_for_user(db, user_id)
     return [ResumePublic.model_validate(r) for r in resumes]
+
+
+async def delete_resume(db: AsyncSession, resume_id: int, requesting_user_id: int) -> None:
+    NotFoundError = HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Resume not found",
+    )
+
+    resume = await repository.get_by_id(db, resume_id)
+
+    if resume is None or resume.user_id != requesting_user_id:  # type: ignore
+        raise NotFoundError
+
+    await asyncio.to_thread(storage.delete_object, resume.storage_key)  # type: ignore
+    await repository.delete_resume(db, resume_id)

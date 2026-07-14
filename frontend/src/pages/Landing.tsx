@@ -191,8 +191,11 @@ export default function Landing() {
       </section>
 
       <footer className="bg-slate-600">
-        <div className="max-w-5xl mx-auto px-6 py-8 text-xs text-slate-300 italic">
-          IAm-Unemployed, a portfolio project. Created @ 2026
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 px-6 py-8 text-xs text-slate-300">
+          <span className="italic">IAm-Unemployed, a portfolio project. Created @ 2026</span>
+          <Link to="/privacy" className="hover:text-white">
+            Privacy
+          </Link>
         </div>
       </footer>
     </div>

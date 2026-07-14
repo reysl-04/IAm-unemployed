@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import delete as sa_delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -33,6 +33,11 @@ async def get_all_for_user(db: AsyncSession, user_id: int) -> list[Resume]:
         .order_by(Resume.created_at.desc())
     )
     return list(result.scalars().all())
+
+
+async def delete_resume(db: AsyncSession, resume_id: int) -> None:
+    await db.execute(sa_delete(Resume).where(Resume.id == resume_id))
+    await db.commit()
 
 # Executes on resume upload
 async def create_extraction(db: AsyncSession, resume_id: int) -> ResumeExtraction:

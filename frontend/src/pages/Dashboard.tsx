@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { apiFetch } from "../api";
 import { AppHeader } from "../components/AppHeader";
 import { MatchCard, type Match } from "../components/MatchCard";
@@ -165,6 +166,15 @@ export default function Dashboard() {
                 Analyze my resume
               </button>
               {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+
+              <p className="mt-4 text-xs text-slate-500">
+                Demo project, so feel free to use a sample or non-personal resume. Your resume is
+                processed by third-party AI services (Groq, Voyage);{" "}
+                <Link to="/privacy" className="text-teal-700 hover:underline">
+                  how your data is used
+                </Link>
+                .
+              </p>
             </div>
           )}
 
