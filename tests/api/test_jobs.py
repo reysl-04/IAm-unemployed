@@ -34,7 +34,7 @@ async def test_list_jobs_respects_limit(client, db_session):
     assert resp.status_code == 200
     body = resp.json()
     assert len(body["jobs"]) == 2
-    assert body["next_cursor"] is not None  # a full page implies there may be more
+    assert body["next_cursor"] is not None 
 
 
 async def test_get_job_returns_404_for_missing(client):

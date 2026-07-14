@@ -11,7 +11,10 @@ import Privacy from "./pages/Privacy";
 import Settings from "./pages/Settings";
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
-  const { token } = useAuth();
+  const { token, loading } = useAuth();
+  // Wait for the on-load silent refresh before deciding, or a page reload would
+  // bounce a logged-in user to /login before their session is restored.
+  if (loading) return null;
   return token ? <>{children}</> : <Navigate to="/login" replace />;
 }
 

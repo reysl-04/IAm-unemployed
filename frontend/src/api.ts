@@ -1,8 +1,17 @@
 // Base URL of the FastAPI backend. Override per-environment with VITE_API_URL.
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
-export function getToken(): string | null {
-  return localStorage.getItem("access_token");
+// The access token lives in memory only (never localStorage), so an injected
+// script can't read it. The refresh token is an httpOnly cookie the browser
+// attaches automatically to /auth/* requests and that JS cannot read.
+let accessToken: string | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessToken = token;
+}
+
+export function getAccessToken(): string | null {
+  return accessToken;
 }
 
 function buildHeaders(options: RequestInit): Headers {
@@ -10,41 +19,44 @@ function buildHeaders(options: RequestInit): Headers {
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
-  const token = getToken();
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
   return headers;
 }
 
-// Exchange the stored refresh token for a fresh access token. Returns true on success.
-async function tryRefresh(): Promise<boolean> {
-  const refresh = localStorage.getItem("refresh_token");
-  if (!refresh) return false;
-
+// Exchange the httpOnly refresh cookie for a fresh access token. Returns true on
+// success. Uses raw fetch (not apiFetch) so it can't recurse on a 401.
+export async function tryRefresh(): Promise<boolean> {
   const resp = await fetch(`${API_URL}/auth/refresh`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ refresh_token: refresh }),
+    credentials: "include",
   });
-  if (!resp.ok) return false;
-
+  if (!resp.ok) {
+    accessToken = null;
+    return false;
+  }
   const data = await resp.json();
-  localStorage.setItem("access_token", data.access_token);
-  localStorage.setItem("refresh_token", data.refresh_token);
+  accessToken = data.access_token;
   return true;
 }
 
-// Fetch wrapper: prefixes the API URL, attaches the bearer token, and on a 401
-// (expired access token) refreshes once and retries before giving up.
+// Fetch wrapper: attaches the in-memory bearer token, sends cookies, and on a
+// 401 (expired access token) refreshes once and retries before giving up.
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
-  let resp = await fetch(`${API_URL}${path}`, { ...options, headers: buildHeaders(options) });
+  let resp = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: buildHeaders(options),
+    credentials: "include",
+  });
 
   if (resp.status === 401) {
     if (await tryRefresh()) {
-      resp = await fetch(`${API_URL}${path}`, { ...options, headers: buildHeaders(options) });
+      resp = await fetch(`${API_URL}${path}`, {
+        ...options,
+        headers: buildHeaders(options),
+        credentials: "include",
+      });
     } else {
-      // Refresh token is gone/invalid too -> the session is dead.
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("refresh_token");
+      accessToken = null;
       window.location.href = "/login";
     }
   }

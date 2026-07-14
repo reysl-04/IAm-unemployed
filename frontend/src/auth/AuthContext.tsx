@@ -1,35 +1,47 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { apiFetch, getAccessToken, setAccessToken, tryRefresh } from "../api";
 
 type AuthState = {
   token: string | null;
-  login: (accessToken: string, refreshToken: string) => void;
-  logout: () => void;
+  loading: boolean;
+  login: (accessToken: string) => void;
+  logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // NOTE: tokens live in localStorage for simplicity. This is XSS-exposed;
-  // a hardened setup would keep the refresh token in an httpOnly cookie.
-  const [token, setToken] = useState<string | null>(() =>
-    localStorage.getItem("access_token"),
-  );
+  // The access token lives in memory (see api.ts); the refresh token is an
+  // httpOnly cookie. On load we try a silent refresh to restore the session.
+  const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  function login(accessToken: string, refreshToken: string) {
-    localStorage.setItem("access_token", accessToken);
-    localStorage.setItem("refresh_token", refreshToken);
+  useEffect(() => {
+    (async () => {
+      const ok = await tryRefresh();
+      if (ok) setToken(getAccessToken());
+      setLoading(false);
+    })();
+  }, []);
+
+  function login(accessToken: string) {
+    setAccessToken(accessToken);
     setToken(accessToken);
   }
 
-  function logout() {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
+  async function logout() {
+    try {
+      await apiFetch("/auth/logout", { method: "POST" });
+    } catch {
+      // Ignore network errors on logout; local state is cleared regardless.
+    }
+    setAccessToken(null);
     setToken(null);
   }
 
   return (
-    <AuthContext.Provider value={{ token, login, logout }}>
+    <AuthContext.Provider value={{ token, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

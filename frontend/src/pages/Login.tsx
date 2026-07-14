@@ -23,7 +23,7 @@ export default function Login() {
       });
       const data = await resp.json();
       if (resp.ok) {
-        login(data.access_token, data.refresh_token);
+        login(data.access_token);
         navigate("/dashboard");
       } else if (resp.status === 403) {
         setError("Please verify your email before logging in.");

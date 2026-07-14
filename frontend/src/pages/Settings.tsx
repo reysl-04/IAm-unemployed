@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../api";
-import { useAuth } from "../auth/AuthContext";
 import { AppHeader } from "../components/AppHeader";
 
 type Profile = { name: string; email: string };
 
 export default function Settings() {
-  const { logout } = useAuth();
-  const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [confirm, setConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -26,8 +22,10 @@ export default function Settings() {
     setDeleting(true);
     const resp = await apiFetch("/me", { method: "DELETE" });
     if (resp.ok) {
-      logout();
-      navigate("/");
+      // The account is gone. A full reload drops the in-memory access token and
+      // lands on the marketing page; the now-useless refresh cookie just fails
+      // the next silent refresh harmlessly.
+      window.location.href = "/";
     } else {
       setDeleting(false);
       setError("Could not delete your account. Please try again.");

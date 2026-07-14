@@ -45,7 +45,13 @@ class Settings(BaseSettings):
 
     resend_api_key: str
     email_from: str = "onboarding@resend.dev"
-    frontend_url: str = "http://localhost:5173" 
+    frontend_url: str = "http://localhost:5173"
+
+    # Refresh-token cookie. Dev defaults work on localhost; in production the
+    # frontend and API are cross-site over HTTPS, so set COOKIE_SECURE=true and
+    # COOKIE_SAMESITE=none.
+    cookie_secure: bool = False
+    cookie_samesite: str = "lax"
 
 
 settings = Settings() # type: ignore
