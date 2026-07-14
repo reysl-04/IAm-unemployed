@@ -23,6 +23,9 @@ export function AppHeader() {
           <NavLink to="/history" className={linkClass}>
             History
           </NavLink>
+          <NavLink to="/settings" className={linkClass}>
+            Settings
+          </NavLink>
           <button onClick={logout} className="text-slate-500 hover:text-slate-800">
             Log out
           </button>
