@@ -48,7 +48,10 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
     credentials: "include",
   });
 
-  if (resp.status === 401) {
+  // Don't run the refresh/redirect dance for the auth endpoints themselves: a
+  // 401 from /auth/login means "bad credentials", not "expired session", and
+  // must reach the caller so it can show the error
+  if (resp.status === 401 && !path.startsWith("/auth/")) {
     if (await tryRefresh()) {
       resp = await fetch(`${API_URL}${path}`, {
         ...options,
