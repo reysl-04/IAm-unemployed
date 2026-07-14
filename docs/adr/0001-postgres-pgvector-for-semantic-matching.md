@@ -28,5 +28,5 @@ long the resume or posting is.
 
 - **Dedicated vector DB** (Pinecone, Weaviate, Qdrant): more infrastructure and another moving part
   for a project whose data comfortably fits in Postgres.
-- **Keyword / full-text search** (Postgres `tsvector`): misses semantic matches — e.g. "built REST
-  APIs in Python" would not match "FastAPI backend engineer" despite being the same role.
+- **Keyword / full-text search** (Postgres `tsvector`): misses semantic matches(e.g. "built REST
+  APIs in Python" would not match "FastAPI backend engineer" despite being the same role)
