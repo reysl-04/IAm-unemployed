@@ -14,7 +14,8 @@ def send_verification_email(to_email: str, token: str) -> None:
             "to": [to_email],
             "subject": "Verify your email",
             "html": (
-                "<p>Welcome to jobful-automata!</p>"
+                "<h3>Welcome to IamUnemployed!</h3>"
+                "<p>Thanks for registering</p>"
                 f'<p><a href="{verify_url}">Click here to verify your email</a>.</p>'
             ),
         }
