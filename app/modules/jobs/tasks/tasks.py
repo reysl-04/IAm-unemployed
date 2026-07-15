@@ -48,10 +48,6 @@ async def ingest_adzuna(ctx) -> None:
 
 
 async def backfill_job_embeddings(ctx) -> None:
-    # Read the jobs still missing a vector, then RELEASE the connection. We must
-    # not hold it open across the embedding call below: on the free tier that
-    # call can sleep for minutes (rate-limit backoffs), long enough for a managed
-    # Postgres like Neon to reap the idle connection out from under us.
     async with AsyncSessionlocal() as session:
         result = await session.execute(
             select(Job.id, Job.title, Job.company, Job.description)
