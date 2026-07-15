@@ -8,7 +8,7 @@ Built as a portfolio project to practice a production-style full-stack system en
 API, background workers, an LLM extraction step, vector search, JWT auth with email verification,
 and a test suite. Not a startup, just the real moving parts done properly.
 
-[![CI](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml/badge.svg)](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml)
+[![CI](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml/badge.svg)](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml) [![Netlify Status](https://api.netlify.com/api/v1/badges/7f80a7eb-b478-4e41-9335-feb87455b597/deploy-status)](https://app.netlify.com/projects/iamunemployed/deploys)
 
 ## What it does
 
