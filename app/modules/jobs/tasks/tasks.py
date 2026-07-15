@@ -2,7 +2,7 @@ import re
 
 from arq import cron
 from arq.connections import RedisSettings
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.core.config import settings
 from app.core.database import AsyncSessionlocal
@@ -48,25 +48,34 @@ async def ingest_adzuna(ctx) -> None:
 
 
 async def backfill_job_embeddings(ctx) -> None:
+    # Read the jobs still missing a vector, then RELEASE the connection. We must
+    # not hold it open across the embedding call below: on the free tier that
+    # call can sleep for minutes (rate-limit backoffs), long enough for a managed
+    # Postgres like Neon to reap the idle connection out from under us.
     async with AsyncSessionlocal() as session:
         result = await session.execute(
-            select(Job)
+            select(Job.id, Job.title, Job.company, Job.description)
             .where(Job.embedding.is_(None), Job.is_active.is_(True))
             .limit(200)
         )
-        jobs = result.scalars().all()
-        if not jobs:
-            return
+        rows = result.all()
 
-        texts = [
-            f"{job.title}\n{job.company}\n{_strip_html(job.description or '')[:2000]}"
-            for job in jobs
-        ]
-        embeddings = await embed_texts(texts, input_type="document")
+    if not rows:
+        return
 
-        for job, embedding in zip(jobs, embeddings):
-            job.embedding = embedding
-            await session.commit()
+    texts = [
+        f"{row.title}\n{row.company}\n{_strip_html(row.description or '')[:2000]}"
+        for row in rows
+    ]
+    embeddings = await embed_texts(texts, input_type="document")
+
+    # Fresh connection for the write-back, now that the slow part is done.
+    async with AsyncSessionlocal() as session:
+        for row, embedding in zip(rows, embeddings):
+            await session.execute(
+                update(Job).where(Job.id == row.id).values(embedding=embedding)
+            )
+        await session.commit()
 
 
 class WorkerSettings:
