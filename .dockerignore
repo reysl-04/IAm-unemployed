@@ -8,4 +8,6 @@ __pycache__/
 .pytest_cache
 *.md
 tests/
+frontend/
+node_modules/
  
