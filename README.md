@@ -10,6 +10,8 @@ and a test suite. Not a startup, just the real moving parts done properly.
 
 [![CI](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml/badge.svg)](https://github.com/reysl-04/IAm-Unemployed/actions/workflows/ci.yml) [![Netlify Status](https://api.netlify.com/api/v1/badges/7f80a7eb-b478-4e41-9335-feb87455b597/deploy-status)](https://app.netlify.com/projects/iamunemployed/deploys)
 
+( Please note that in order to use this app, wait up to a minute for the backend to start running )
+
 ## What it does
 
 - Register, verify your email, and log in. The access token is held in memory; the refresh token is
