@@ -2,7 +2,8 @@
 
 Semantic resume-to-jobs matcher. Upload a PDF resume; a language model extracts a structured
 profile, the profile is embedded as a vector, and it's matched against live job listings **by
-meaning** (Postgres + pgvector) rather than keyword overlap.
+meaning** (Postgres + pgvector) rather than keyword overlap. The Jobs API used are: RemoteOK, 
+Adzuna and Ai Dev Jobs.
 
 Built as a portfolio project to practice a production-style full-stack system end to end: an async
 API, background workers, an LLM extraction step, vector search, JWT auth with email verification,
