@@ -4,7 +4,7 @@ from groq import AsyncGroq
 
 from app.core.config import settings
 
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 MAX_INPUT_CHARS = 12000
 
 _client = AsyncGroq(api_key=settings.groq_api_key)
