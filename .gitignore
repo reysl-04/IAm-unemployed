@@ -219,3 +219,5 @@ __marimo__/
 
 # Python Version
 .python-version
+# Local DB dumps (contain real user data)
+*.sql
