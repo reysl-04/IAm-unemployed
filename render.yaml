@@ -1,0 +1,75 @@
+# Render Blueprint, free-tier layout: ONE web service runs BOTH uvicorn and the
+# arq worker in the same container (honcho + Procfile), which avoids Render's paid
+# worker instance. Postgres (Neon) and Redis are external -> set their URLs as secrets.
+# IMPORTANT: enable pgvector on the DB before the first deploy (see DEPLOY.md).
+#
+# To split them later (e.g. after upgrading off free), move the worker into its own
+# `type: worker` service with command `arq app.modules.jobs.tasks.tasks.WorkerSettings`.
+services:
+  - type: web
+    name: iam-unemployed-api
+    runtime: docker
+    dockerfilePath: ./dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    # Migrate, then run uvicorn + the arq worker together. `-p $PORT` makes honcho
+    # bind the web process to the port Render provides.
+    dockerCommand: sh -c "alembic upgrade head && honcho start -p $PORT"
+    envVars:
+      - fromGroup: iam-unemployed-env
+
+envVarGroups:
+  - name: iam-unemployed-env
+    envVars:
+      # --- secrets: set these in the Render dashboard ---
+      - key: DATABASE_URL # postgresql+asyncpg://USER:PASS@HOST/DB?ssl=require  (Neon, direct/non-pooled)
+        sync: false
+      - key: REDIS_URL # redis://... or rediss://... (TLS)
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_ENDPOINT_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: VOYAGE_API_KEY
+        sync: false
+      - key: AI_DEV_JOBS_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: FRONTEND_URL # https://YOUR-SITE.netlify.app
+        sync: false
+      - key: CORS_ORIGINS # ["https://YOUR-SITE.netlify.app"]
+        sync: false
+      # --- non-secret config ---
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: PRESIGNED_URL_EXPIRATION
+        value: "3600"
+      - key: ADZUNA_COUNTRIES
+        value: '["gb","us"]'
+      - key: EMAIL_FROM
+        value: onboarding@resend.dev
+      # --- cross-site cookie: frontend (Netlify) and API (Render) are different sites ---
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
