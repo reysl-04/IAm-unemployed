@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     redis_url: str
     voyage_api_key: str
     groq_api_key: str
+    # Model names live in config so a provider retiring a model is an env-var
+    # change (GROQ_MODEL=...), not a code change + redeploy.
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_fallback_model: str | None = "qwen/qwen3.8-27b"
 
     ai_dev_jobs_api_key: str
 
