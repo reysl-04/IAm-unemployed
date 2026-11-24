@@ -141,6 +141,7 @@ async def test_upsert_updates_changed_job_and_clears_embedding(db_session):
         db_session, "test", [make_normalized_job("a", title="Senior Engineer")]
     )
 
+    db_session.expire_all()  # upsert writes via SQL, so drop cached ORM objects
     job = await db_session.scalar(select(Job).where(Job.external_id == "a"))
     assert job.title == "Senior Engineer"
     assert job.embedding is None 
@@ -159,6 +160,54 @@ async def test_upsert_deactivates_jobs_missing_from_feed(db_session):
     jobs = {j.external_id: j for j in (await db_session.scalars(select(Job))).all()}
     assert jobs["a"].is_active is True
     assert jobs["b"].is_active is False
+
+
+async def test_upsert_unchanged_job_keeps_embedding_and_bumps_last_seen(db_session):
+    await upsert_jobs(db_session, "test", [make_normalized_job("a")])
+    job = await db_session.scalar(select(Job).where(Job.external_id == "a"))
+    job.embedding = vec(1.0)
+    job.last_seen_at = T1  # pretend it was last seen long ago
+    await db_session.commit()
+
+    await upsert_jobs(db_session, "test", [make_normalized_job("a")])
+
+    db_session.expire_all()
+    job = await db_session.scalar(select(Job).where(Job.external_id == "a"))
+    assert job.embedding is not None  # same content -> no re-embed needed
+    assert job.last_seen_at > T1
+
+
+async def test_upsert_empty_feed_deactivates_nothing(db_session):
+    await upsert_jobs(db_session, "test", [make_normalized_job("a")])
+
+    await upsert_jobs(db_session, "test", [])
+
+    db_session.expire_all()
+    job = await db_session.scalar(select(Job).where(Job.external_id == "a"))
+    assert job.is_active is True
+
+
+async def test_upsert_handles_duplicate_ids_in_one_feed(db_session):
+    await upsert_jobs(
+        db_session,
+        "test",
+        [make_normalized_job("a", title="Old"), make_normalized_job("a", title="New")],
+    )
+
+    jobs = (await db_session.scalars(select(Job))).all()
+    assert [(j.external_id, j.title) for j in jobs] == [("a", "New")]
+
+
+async def test_upsert_spans_multiple_batches(db_session):
+    feed = [make_normalized_job(str(i)) for i in range(1201)]  # 3 batches of <=500
+
+    await upsert_jobs(db_session, "test", feed)
+    await upsert_jobs(db_session, "test", feed[:700])
+
+    db_session.expire_all()
+    jobs = (await db_session.scalars(select(Job))).all()
+    assert len(jobs) == 1201
+    assert sum(j.is_active for j in jobs) == 700
 
 
 async def test_match_returns_closest_first(db_session):

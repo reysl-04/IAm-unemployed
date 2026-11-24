@@ -1,7 +1,8 @@
 import hashlib
 from datetime import datetime
 
-from sqlalchemy import select, tuple_, update
+from sqlalchemy import case, func, select, tuple_, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.jobs.models import Job
@@ -62,51 +63,79 @@ def _content_hash(job:NormalizedJob) -> str:
     content_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     return content_hash
 
-def _apply_fields(row: Job, job: NormalizedJob, content_hash: str) -> None:
-    row.title = job.title
-    row.company = job.company
-    row.location = job.location
-    row.description = job.description
-    row.url = job.url
-    row.salary_min = job.salary_min
-    row.salary_max = job.salary_max
-    row.raw_payload = job.raw_payload
-    row.content_hash = content_hash
-    row.source_updated_at = job.source_updated_at
-    row.is_active = True
+# ~13 bind parameters per row; 500 rows stays far below Postgres's 32,767 limit.
+UPSERT_BATCH_SIZE = 500
 
-# FIX: N + 1 DB problem
+
+def _to_row(source: str, job: NormalizedJob) -> dict:
+    return {
+        "source": source,
+        "external_id": job.external_id,
+        "title": job.title,
+        "company": job.company,
+        "location": job.location,
+        "description": job.description,
+        "url": job.url,
+        "salary_min": job.salary_min,
+        "salary_max": job.salary_max,
+        "raw_payload": job.raw_payload,
+        "content_hash": _content_hash(job),
+        "source_updated_at": job.source_updated_at,
+        "is_active": True,
+    }
+
+
 async def upsert_jobs(session: AsyncSession, source: str, jobs: list[NormalizedJob]) -> None:
-    seen_external_ids: set[str] = set()
+    """Sync one source's feed into `jobs` in a single transaction.
 
-    for job in jobs:
-        seen_external_ids.add(job.external_id)
-        new_hash = _content_hash(job)
+    Batched INSERT ... ON CONFLICT replaces the old SELECT + commit per job (N+1):
+    ~9,000 round trips for 4.5k jobs become ~10 statements and one commit.
+    """
+    # An empty feed is more likely a source outage than "every job closed",
+    # so don't deactivate anything.
+    if not jobs:
+        return
 
-        existing = await session.scalar(
-            select(Job).where(Job.source == source, Job.external_id == job.external_id)
+    # One statement can't upsert the same row twice; keep the last copy of a
+    # duplicated external_id.
+    rows = list({job.external_id: _to_row(source, job) for job in jobs}.values())
+
+    for start in range(0, len(rows), UPSERT_BATCH_SIZE):
+        stmt = pg_insert(Job).values(rows[start:start + UPSERT_BATCH_SIZE])
+        new = stmt.excluded  # the row we tried to insert
+        content_changed = Job.content_hash != new.content_hash
+        stmt = stmt.on_conflict_do_update(
+            constraint="uq_jobs_source_external_id",
+            set_={
+                "title": new.title,
+                "company": new.company,
+                "location": new.location,
+                "description": new.description,
+                "url": new.url,
+                "salary_min": new.salary_min,
+                "salary_max": new.salary_max,
+                "raw_payload": new.raw_payload,
+                "content_hash": new.content_hash,
+                "source_updated_at": new.source_updated_at,
+                "is_active": True,
+                # Keep the vector unless the content changed; NULL queues a re-embed.
+                "embedding": case((content_changed, None), else_=Job.embedding),
+                "updated_at": case((content_changed, func.now()), else_=Job.updated_at),
+                # Set explicitly: ORM `onupdate` never fires for ON CONFLICT updates.
+                "last_seen_at": func.now(),
+            },
         )
-        if existing is None:
-            row = Job(source=source, external_id=job.external_id)
-            _apply_fields(row, job, new_hash)
-            session.add(row) 
+        await session.execute(stmt)
 
-        elif existing.content_hash != new_hash:
-            _apply_fields(existing, job, new_hash)
-            existing.embedding = None
-        else:
-            existing.is_active = True
-
-        await session.commit()
-
-    if seen_external_ids:
-        await session.execute(
-            update(Job)
-            .where(
-                Job.source == source,
-                Job.is_active.is_(True),
-                Job.external_id.not_in(seen_external_ids),
-            )
-            .values(is_active=False)
+    # now() is fixed for the whole transaction, so every job in this feed has
+    # last_seen_at == now(). Anything older wasn't in the feed: deactivate it.
+    await session.execute(
+        update(Job)
+        .where(
+            Job.source == source,
+            Job.is_active.is_(True),
+            Job.last_seen_at < func.now(),
         )
-        await session.commit()
+        .values(is_active=False)
+    )
+    await session.commit()
