@@ -27,9 +27,23 @@ dependencies = [
 dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "pytest-cov==7.1.0",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+# SQLAlchemy's async mode runs DB calls on greenlets; without this, code that
+# resumes after an awaited query is reported as never executed.
+concurrency = ["greenlet", "thread"]
+
+[tool.coverage.report]
+show_missing = true
+# Combined line + branch coverage was 77.4% when the gate was added; keep a
+# small buffer below it so CI fails on real drops, not refactor noise.
+fail_under = 75
