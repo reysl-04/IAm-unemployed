@@ -1,0 +1,18 @@
+MIGUEL SANTOS-FICT
+Clinical Data Analyst (transitioning from nursing) | Phoenix, AZ
+
+SUMMARY
+Registered nurse of 5 years moving into healthcare data analytics. Combine bedside clinical knowledge with SQL, Python, and dashboarding skills.
+
+EXPERIENCE
+Clinical Informatics Nurse (part-time project role), Desert Valley Hospital — 2025–present
+- Built Tableau dashboards tracking sepsis bundle compliance; pulled data from Epic Clarity with SQL.
+- Helped validate EHR order-set changes and trained nurses on new workflows.
+Registered Nurse, Medical-Surgical Unit, Desert Valley Hospital — 2020–2025
+
+EDUCATION & TRAINING
+Google Data Analytics Certificate, 2025; BSN, Arizona State University, 2020
+
+SKILLS
+SQL, Python (pandas), Tableau, Excel, Epic Clarity, clinical workflows, healthcare quality metrics, data cleaning
+Active RN license (Arizona)

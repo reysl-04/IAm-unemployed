@@ -1,0 +1,740 @@
+{
+  "01_backend_python": {
+    "2229": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2621": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2565": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2642": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3055": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2643": [
+      "vector/gpt-oss-120b",
+      "keyword"
+    ],
+    "2192": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2167": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2798": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2645": [
+      "vector/gpt-oss-120b",
+      "keyword"
+    ],
+    "3026": [
+      "vector/qwen3.8-27b"
+    ],
+    "2973": [
+      "vector/qwen3.8-27b"
+    ],
+    "2608": [
+      "keyword"
+    ],
+    "2644": [
+      "keyword"
+    ],
+    "2804": [
+      "keyword"
+    ],
+    "2898": [
+      "keyword"
+    ],
+    "2620": [
+      "keyword"
+    ],
+    "2622": [
+      "keyword"
+    ]
+  },
+  "02_ml_llm_engineer": {
+    "2378": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2266": [
+      "vector/gpt-oss-120b"
+    ],
+    "2382": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2976": [
+      "vector/gpt-oss-120b"
+    ],
+    "2936": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3060": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2318": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2722": [
+      "vector/gpt-oss-120b"
+    ],
+    "2629": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2222": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2238": [
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2196": [
+      "vector/qwen3.8-27b"
+    ],
+    "2418": [
+      "vector/qwen3.8-27b"
+    ],
+    "3031": [
+      "keyword"
+    ],
+    "3002": [
+      "keyword"
+    ],
+    "2860": [
+      "keyword"
+    ],
+    "2950": [
+      "keyword"
+    ],
+    "2776": [
+      "keyword"
+    ],
+    "2513": [
+      "keyword"
+    ],
+    "2608": [
+      "keyword"
+    ],
+    "2644": [
+      "keyword"
+    ],
+    "2366": [
+      "keyword"
+    ]
+  },
+  "03_cs_new_grad": {
+    "2241": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2585": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2280": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2654": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2645": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2642": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2219": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2643": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2278": [
+      "vector/gpt-oss-120b"
+    ],
+    "2193": [
+      "vector/gpt-oss-120b",
+      "keyword"
+    ],
+    "2780": [
+      "vector/qwen3.8-27b"
+    ],
+    "2622": [
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2147": [
+      "keyword"
+    ],
+    "2148": [
+      "keyword"
+    ],
+    "2430": [
+      "keyword"
+    ],
+    "2646": [
+      "keyword"
+    ],
+    "2565": [
+      "keyword"
+    ],
+    "2621": [
+      "keyword"
+    ],
+    "2543": [
+      "keyword"
+    ],
+    "2411": [
+      "keyword"
+    ]
+  },
+  "04_frontend_react": {
+    "2834": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2264": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2241": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2265": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2289": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2432": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2585": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "91": [
+      "vector/gpt-oss-120b"
+    ],
+    "4559": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2251": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2250": [
+      "vector/qwen3.8-27b"
+    ],
+    "2411": [
+      "keyword"
+    ],
+    "2430": [
+      "keyword"
+    ],
+    "2206": [
+      "keyword"
+    ],
+    "2207": [
+      "keyword"
+    ],
+    "2208": [
+      "keyword"
+    ],
+    "2699": [
+      "keyword"
+    ],
+    "2179": [
+      "keyword"
+    ],
+    "2181": [
+      "keyword"
+    ]
+  },
+  "05_security_engineer": {
+    "2597": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2425": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2494": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2350": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2950": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "4561": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2144": [
+      "vector/gpt-oss-120b"
+    ],
+    "2919": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2279": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2663": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2146": [
+      "vector/qwen3.8-27b"
+    ],
+    "2189": [
+      "keyword"
+    ],
+    "2384": [
+      "keyword"
+    ],
+    "2334": [
+      "keyword"
+    ],
+    "2322": [
+      "keyword"
+    ],
+    "2587": [
+      "keyword"
+    ],
+    "2456": [
+      "keyword"
+    ],
+    "2986": [
+      "keyword"
+    ],
+    "2455": [
+      "keyword"
+    ]
+  },
+  "06_icu_nurse": {
+    "3474": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3482": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "1056": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3254": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "515": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "302": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "835": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "621": [
+      "vector/gpt-oss-120b"
+    ],
+    "708": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "802": [
+      "vector/gpt-oss-120b"
+    ],
+    "3411": [
+      "vector/qwen3.8-27b"
+    ],
+    "507": [
+      "vector/qwen3.8-27b"
+    ],
+    "2589": [
+      "keyword"
+    ],
+    "2939": [
+      "keyword"
+    ],
+    "3033": [
+      "keyword"
+    ],
+    "3225": [
+      "keyword"
+    ],
+    "2944": [
+      "keyword"
+    ],
+    "2411": [
+      "keyword"
+    ],
+    "2313": [
+      "keyword"
+    ],
+    "2996": [
+      "keyword"
+    ],
+    "2997": [
+      "keyword"
+    ],
+    "2356": [
+      "keyword"
+    ]
+  },
+  "07_cdl_driver": {
+    "892": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3330": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3123": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "260": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "733": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "269": [
+      "vector/gpt-oss-120b"
+    ],
+    "813": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3607": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "804": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3483": [
+      "vector/gpt-oss-120b"
+    ],
+    "309": [
+      "vector/qwen3.8-27b"
+    ],
+    "3494": [
+      "vector/qwen3.8-27b"
+    ],
+    "3034": [
+      "keyword"
+    ],
+    "2138": [
+      "keyword"
+    ],
+    "2171": [
+      "keyword"
+    ],
+    "3008": [
+      "keyword"
+    ],
+    "2822": [
+      "keyword"
+    ],
+    "2821": [
+      "keyword"
+    ],
+    "2819": [
+      "keyword"
+    ],
+    "2421": [
+      "keyword"
+    ],
+    "2506": [
+      "keyword"
+    ],
+    "2672": [
+      "keyword"
+    ]
+  },
+  "08_chef": {
+    "3122": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "1695": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "1712": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "1687": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "770": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3172": [
+      "vector/gpt-oss-120b"
+    ],
+    "677": [
+      "vector/gpt-oss-120b"
+    ],
+    "1792": [
+      "vector/gpt-oss-120b"
+    ],
+    "1539": [
+      "vector/gpt-oss-120b"
+    ],
+    "931": [
+      "vector/gpt-oss-120b"
+    ],
+    "1694": [
+      "vector/qwen3.8-27b"
+    ],
+    "1761": [
+      "vector/qwen3.8-27b"
+    ],
+    "1784": [
+      "vector/qwen3.8-27b"
+    ],
+    "1839": [
+      "vector/qwen3.8-27b"
+    ],
+    "2087": [
+      "vector/qwen3.8-27b"
+    ],
+    "2872": [
+      "keyword"
+    ],
+    "2873": [
+      "keyword"
+    ],
+    "2939": [
+      "keyword"
+    ],
+    "3033": [
+      "keyword"
+    ],
+    "2712": [
+      "keyword"
+    ],
+    "2495": [
+      "keyword"
+    ],
+    "2421": [
+      "keyword"
+    ],
+    "2759": [
+      "keyword"
+    ],
+    "26": [
+      "keyword"
+    ],
+    "3005": [
+      "keyword"
+    ]
+  },
+  "09_lifecycle_marketing": {
+    "89": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b",
+      "keyword"
+    ],
+    "2843": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2375": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2760": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2726": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2391": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "62": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2268": [
+      "vector/gpt-oss-120b"
+    ],
+    "1698": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "2856": [
+      "vector/gpt-oss-120b"
+    ],
+    "2668": [
+      "vector/qwen3.8-27b"
+    ],
+    "2699": [
+      "vector/qwen3.8-27b"
+    ],
+    "2624": [
+      "keyword"
+    ],
+    "2412": [
+      "keyword"
+    ],
+    "2151": [
+      "keyword"
+    ],
+    "2947": [
+      "keyword"
+    ],
+    "2516": [
+      "keyword"
+    ],
+    "2276": [
+      "keyword"
+    ],
+    "2289": [
+      "keyword"
+    ],
+    "2173": [
+      "keyword"
+    ],
+    "2675": [
+      "keyword"
+    ]
+  },
+  "10_nurse_to_health_data": {
+    "928": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3698": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "3244": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "610": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "930": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "507": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "929": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "324": [
+      "vector/gpt-oss-120b"
+    ],
+    "411": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "291": [
+      "vector/gpt-oss-120b",
+      "vector/qwen3.8-27b"
+    ],
+    "45": [
+      "vector/qwen3.8-27b"
+    ],
+    "2313": [
+      "keyword"
+    ],
+    "2202": [
+      "keyword"
+    ],
+    "2214": [
+      "keyword"
+    ],
+    "2624": [
+      "keyword"
+    ],
+    "2411": [
+      "keyword"
+    ],
+    "2585": [
+      "keyword"
+    ],
+    "2092": [
+      "keyword"
+    ],
+    "2932": [
+      "keyword"
+    ],
+    "2894": [
+      "keyword"
+    ],
+    "2895": [
+      "keyword"
+    ]
+  }
+}

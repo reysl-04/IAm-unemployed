@@ -221,3 +221,7 @@ __marimo__/
 .python-version
 # Local DB dumps (contain real user data)
 *.sql
+
+# Eval harness: cached Groq/Voyage responses (regenerable)
+eval/cache/
+eval/labels.csv

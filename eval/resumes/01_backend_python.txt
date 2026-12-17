@@ -1,0 +1,20 @@
+MARCUS DELGADO-FICT
+Backend Software Engineer | Austin, TX (open to remote)
+
+SUMMARY
+Backend engineer with 4 years building Python APIs and data pipelines for B2B SaaS.
+
+EXPERIENCE
+Software Engineer II, Ledgerline (fintech SaaS) — 2023–present
+- Own the payments-reconciliation service (FastAPI, PostgreSQL, Redis, Celery) processing ~2M records/day.
+- Cut p95 API latency from 900 ms to 180 ms by adding composite indexes and moving reports to async workers.
+- Led migration from EC2 to ECS Fargate with Terraform; added OpenTelemetry tracing.
+Software Engineer, Brightcart — 2021–2023
+- Built REST and GraphQL endpoints in Django for an e-commerce catalog; wrote pytest suites (85% coverage).
+- Implemented Kafka consumers for inventory events.
+
+SKILLS
+Python, FastAPI, Django, SQL, PostgreSQL, Redis, Kafka, Docker, Kubernetes, AWS (ECS, RDS, S3, Lambda), Terraform, CI/CD (GitHub Actions), system design
+
+EDUCATION
+B.S. Computer Science, Texas State University, 2021

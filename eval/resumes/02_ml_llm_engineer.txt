@@ -1,0 +1,19 @@
+PRIYA NANDAKUMAR-FICT
+Machine Learning Engineer | San Francisco, CA
+
+SUMMARY
+ML engineer with 5 years of experience; last 2 years focused on LLM applications, evaluation, and inference.
+
+EXPERIENCE
+Machine Learning Engineer, Copperleaf AI — 2024–present
+- Built an LLM evaluation platform (golden sets, LLM-as-judge, regression dashboards) used by 6 product teams.
+- Shipped a retrieval-augmented generation (RAG) assistant over 4M support documents; improved answer accuracy 18 points.
+- Reduced inference cost 40% with vLLM batching and quantized models on GPU clusters.
+Data Scientist, Northwind Health Analytics — 2020–2024
+- Trained gradient-boosted and PyTorch models for readmission risk; deployed with MLflow and SageMaker.
+
+SKILLS
+Python, PyTorch, Hugging Face Transformers, LLM fine-tuning (LoRA), RAG, vector databases, embeddings, evals, vLLM, CUDA basics, MLflow, Spark, SQL, AWS SageMaker, Kubernetes
+
+EDUCATION
+M.S. Computer Science (Machine Learning), Georgia Tech, 2020

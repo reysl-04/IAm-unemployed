@@ -1,0 +1,19 @@
+NATALIE CHEN-FICT
+CRM & Lifecycle Marketing Manager | Remote
+
+SUMMARY
+Lifecycle marketer with 5 years growing retention and revenue for subscription and e-commerce brands.
+
+EXPERIENCE
+Lifecycle Marketing Manager, Fernwood Subscriptions — 2022–present
+- Own email, SMS, and push programs for 1.2M subscribers in Braze; lifecycle revenue up 27% YoY.
+- Built onboarding, win-back, and churn-prevention journeys; ran 40+ A/B tests per year.
+- Partner with data team on segmentation and attribution using SQL and Looker.
+CRM Specialist, Petal & Pine (e-commerce) — 2020–2022
+- Managed Klaviyo flows and HubSpot CRM; grew email revenue share from 18% to 26%.
+
+SKILLS
+Braze, Klaviyo, HubSpot, Salesforce Marketing Cloud, segmentation, A/B testing, SQL, Looker, copywriting, customer retention, marketing automation
+
+EDUCATION
+B.A. Marketing, University of Oregon

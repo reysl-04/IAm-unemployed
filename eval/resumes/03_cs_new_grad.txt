@@ -1,0 +1,19 @@
+SAM OKAFOR-FICT
+Computer Science Student | Graduating May 2027 | Seeking Software Engineering Internship or New Grad role
+
+EDUCATION
+B.S. Computer Science, University of North Dakota — GPA 3.6
+Coursework: Data Structures, Algorithms, Operating Systems, Databases, Computer Networks
+
+PROJECTS
+StudySync — React + Node.js/Express web app for scheduling study groups; PostgreSQL; deployed on Render; 300 student users.
+Campus Rideshare API — Python/Flask REST API with JWT auth and unit tests; Dockerized.
+Pathfinding Visualizer — TypeScript visualization of BFS, Dijkstra, and A*.
+
+EXPERIENCE
+Teaching Assistant, Intro to Programming (Java) — 2025–present
+- Hold weekly lab sessions for 40 students; grade assignments and debug student code.
+IT Help Desk Student Worker — 2024–2025
+
+SKILLS
+Java, Python, JavaScript, TypeScript, React, Node.js, SQL, Git, Linux, Docker

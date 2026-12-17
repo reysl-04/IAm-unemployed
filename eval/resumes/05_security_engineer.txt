@@ -1,0 +1,20 @@
+DAVID KIM-FICT
+Application Security Engineer | Washington, DC | Active Secret clearance
+
+SUMMARY
+Security engineer with 6 years in application security, penetration testing, and secure SDLC programs.
+
+EXPERIENCE
+Senior Application Security Engineer, Ironclad Defense Systems — 2022–present
+- Run web application and API penetration tests; found and drove fixes for 120+ vulnerabilities (SSRF, IDOR, auth bypass).
+- Built SAST/DAST pipelines (Semgrep, Burp Suite Enterprise) into CI for 60 repositories.
+- Threat-modeled new services and trained developers on OWASP Top 10.
+Security Analyst, Capitol Federal Contractor — 2019–2022
+- SOC monitoring, incident response, vulnerability management (Nessus).
+
+SKILLS
+Penetration testing, Burp Suite, OWASP, threat modeling, Python, Go, Semgrep, cloud security (AWS IAM), Kubernetes security, incident response
+Certifications: OSCP, CISSP
+
+EDUCATION
+B.S. Cybersecurity, University of Maryland Global Campus

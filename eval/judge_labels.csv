@@ -1,0 +1,210 @@
+resume,job_id,title,grade,reason
+01_backend_python,2642,"Software Engineer, Backend",2,"backend, 3+ yrs = mid"
+01_backend_python,2565,"Principal Software Engineer, Data",0,principal = 2 levels up
+01_backend_python,2167,Senior Software Engineer - Python and Data Ecosystem,1,"backend Python, senior"
+01_backend_python,2608,"Senior Software Engineer, App",1,"app/platform eng, senior"
+01_backend_python,2804,Software Engineer - Core Services,2,"backend/platform, 2+ yrs = mid"
+01_backend_python,2898,Senior Software Engineer - Core Services,1,"backend/platform, senior"
+01_backend_python,2622,"Senior Software Engineer, Lab Software",1,"backend, senior"
+01_backend_python,2973,Staff Backend Software Engineer- (AI Platform),0,staff
+01_backend_python,2192,Senior Software Engineer - Airflow Infrastructure,1,"backend/infra Python, senior"
+01_backend_python,2644,"Sr Principal/Principal Software Engineer, App",0,principal
+01_backend_python,2229,Backend Engineer,2,"backend, unleveled no yrs = mid (J1)"
+01_backend_python,2645,"Staff Software Engineer, Lab Software",0,staff
+01_backend_python,2620,"Senior Software Engineer, Operations Research",0,operations-research specialization (J4)
+01_backend_python,2798,Software Engineer - Back End,2,"backend, 3-10+ yrs incl. mid"
+01_backend_python,3055,"Member of Technical Staff, Software Engineer",1,"general SWE, 5+ yrs = senior"
+01_backend_python,2621,"Senior Software Engineer, Data",1,"backend, senior"
+01_backend_python,2643,"Software Engineer II, Lab Software",2,"backend, SWE II 2-5 yrs"
+01_backend_python,3026,Staff Backend Software Engineer,0,staff
+02_ml_llm_engineer,2418,Member of Technical Staff,0,"database/backend eng, not ML (J4)"
+02_ml_llm_engineer,2629,Principal Machine Learning Engineer- LLM Fine-tuning and Optimization ,1,"LLM fine-tuning, principal = 1 up"
+02_ml_llm_engineer,2722,"Machine Learning Engineer, LLM Evals & Observability",1,"LLM evals, 2+ yrs = mid, 1 down"
+02_ml_llm_engineer,2936,"Staff / Principal Machine Learning Engineer, Serving - USA",1,"ML serving, staff/principal"
+02_ml_llm_engineer,2776,"Senior Machine Learning Engineer, GenAI Security",2,"ML eng, senior"
+02_ml_llm_engineer,3031,Staff Applied AI Engineer - Pre-Sales,0,pre-sales customer-facing family
+02_ml_llm_engineer,3002,"Staff Machine Learning Engineer, Consumer ",1,"ML eng, staff"
+02_ml_llm_engineer,2266,"Senior / Staff Machine Learning Engineer, Applied AI",2,"LLM training/eval, senior/staff"
+02_ml_llm_engineer,2976,Senior Machine Learning Engineer,2,"ML eng, senior"
+02_ml_llm_engineer,2608,"Senior Software Engineer, App",0,"app SWE, not ML"
+02_ml_llm_engineer,2238,"Senior Software Engineer, Machine Learning Infrastructure - Generative AI",2,"LLM serving infra, senior"
+02_ml_llm_engineer,2513,Sr. Data Scientist,0,data scientist = not target family (J3)
+02_ml_llm_engineer,2196,"MTS, Research Engineer",1,"ML research eng, unleveled = mid"
+02_ml_llm_engineer,2378,"Member of Technical Staff, Inference ",1,"LLM inference (vLLM), unleveled = mid"
+02_ml_llm_engineer,2860,"Sr. Software Engineer, Computer Vision",0,computer vision specialization (J4)
+02_ml_llm_engineer,3060,"Machine Learning Engineer, LLM Evals & Observability ",1,"LLM evals, mid"
+02_ml_llm_engineer,2382,"Member of Technical Staff, TPU Performance Engineering",0,TPU perf/compiler (J4)
+02_ml_llm_engineer,2950,"Senior Application Security Engineer, AI and Machine Learning",0,security family
+02_ml_llm_engineer,2222,"Research Engineer, Post-Training Inference",1,"inference research eng, 2+ yrs = mid"
+02_ml_llm_engineer,2366,"Machine Learning Engineer, Data Mining",1,"ML eng, unleveled = mid"
+02_ml_llm_engineer,2644,"Sr Principal/Principal Software Engineer, App",0,app SWE principal
+02_ml_llm_engineer,2318,"Member of Technical Staff, AMD GPU Performance Engineering",0,GPU perf (J4)
+03_cs_new_grad,2585,Lead Forward Deployed Fullstack Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2654,Software Engineer - Backend Services,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2280,Staff Software Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2622,"Senior Software Engineer, Lab Software",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2643,"Software Engineer II, Lab Software",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2411,"Senior Software Engineer, Client Implementations",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2148,Software Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2780,"Senior Software Engineer, Fullstack",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2430,"Senior Software Engineer, Applied AI",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2278,Software Engineer II - Full Stack,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2642,"Software Engineer, Backend",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2147,Software Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2241,"Software Engineer, Full Stack, Tinker",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2646,"Staff Software Engineer, Scientific System of Record",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2645,"Staff Software Engineer, Lab Software",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2219,Lead Software Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2565,"Principal Software Engineer, Data",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2621,"Senior Software Engineer, Data",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2193,Senior Software and AI Engineer,0,not an intern/new-grad or junior role (mid+ by title/yrs)
+03_cs_new_grad,2543,"Senior Software Engineer, AI Productivity",0,not an intern/new-grad or junior role (mid+ by title/yrs)
+04_frontend_react,2699,"Senior Software Engineer, Data Centralization & Storage",0,backend/data
+04_frontend_react,2207,Principal Technical Lead Manager - AI Data Applications,0,principal TLM
+04_frontend_react,2241,"Software Engineer, Full Stack, Tinker",0,"full-stack, backend-heavy (J6)"
+04_frontend_react,2411,"Senior Software Engineer, Client Implementations",0,full-stack senior
+04_frontend_react,2250,"Software Engineer, Design Systems",2,"frontend design systems, 3+ yrs"
+04_frontend_react,2251,"Software Engineer, Design Systems",2,"frontend design systems, 3+ yrs"
+04_frontend_react,2181,Member of Technical Staff - Full Stack Software Engineer,0,full-stack (J6)
+04_frontend_react,2264,"Software Engineer, Product (Frontend-leaning)",2,"frontend-leaning, 4+ yrs = mid"
+04_frontend_react,2585,Lead Forward Deployed Fullstack Engineer,0,lead full-stack
+04_frontend_react,91,Junior Web Designer,0,"web designer, not developer"
+04_frontend_react,2289,Technical Web Lead,0,full-stack lead required (J6)
+04_frontend_react,2206,Principal Technical Lead Manager - AI Data Applications,0,principal TLM
+04_frontend_react,2179,Member of Technical Staff - Sandbox Platform,0,infra
+04_frontend_react,2834,Senior Full Stack Software Engineer,0,full-stack senior
+04_frontend_react,4559,"Senior Software Engineer, AI Native Web Platform",1,"web platform frontend, senior"
+04_frontend_react,2208,Principal Technical Lead Manager - AI Data Applications,0,principal TLM
+04_frontend_react,2265,"Software Engineer, Product (Frontend-leaning)",2,"frontend-leaning, 4+ yrs = mid"
+04_frontend_react,2432,Principal Software Engineer (GTMO/Mesh),0,principal
+04_frontend_react,2430,"Senior Software Engineer, Applied AI",0,applied AI SWE
+05_security_engineer,2384,Secure Data Infrastructure for AI,0,data engineering
+05_security_engineer,2334,"Software Engineer, Tooling",0,"software tooling, not security"
+05_security_engineer,4561,"Senior Manager, Attack Engineering",0,people-leadership required (J5)
+05_security_engineer,2144,"Platform Security Engineering, Auditor",0,firmware/platform security specialization (J4)
+05_security_engineer,2587,"Senior Staff Security Engineer, AI",1,"security eng, staff"
+05_security_engineer,2350,"Senior Software Engineer, Agentic Systems",0,SWE at security co
+05_security_engineer,2986,Infrastructure Security Engineer,1,"cloud security, 3-5 yrs = mid"
+05_security_engineer,2425,WebApp Offensive Security Software Engineer,1,"offensive webapp sec, unleveled = mid"
+05_security_engineer,2663,"Director, Pentest Platform",0,director (J5)
+05_security_engineer,2146,Staff+ Application Security Engineer  - M&A  ,1,"appsec, staff+"
+05_security_engineer,2950,"Senior Application Security Engineer, AI and Machine Learning",2,"appsec, senior"
+05_security_engineer,2597,"Manager, Security Engineering",0,manager (J5)
+05_security_engineer,2456,"Staff Site Reliability Engineer, Core AI Infrastructure",0,SRE
+05_security_engineer,2322,Lead Cloud Infrastructure Engineer / Site Reliability Engineer (SRE),0,SRE
+05_security_engineer,2919,"Staff Attack Engineer, AI/LLM",1,"offensive sec, staff"
+05_security_engineer,2279,"Senior Security Engineer, AI Security ",2,"product/app security, senior"
+05_security_engineer,2455,"Senior Site Reliability Engineer, Core AI Infrastructure",0,SRE
+05_security_engineer,2494,"Staff Product Security Engineer, Reviews",1,"product security, staff"
+05_security_engineer,2189,Member of Technical Staff - Security,2,"security eng, 5+ yrs = senior"
+06_icu_nurse,3482,Surgical ICU Registered Nurse,2,SICU RN
+06_icu_nurse,2589,"Engineering Manager, Agentic Workflows ",0,eng manager
+06_icu_nurse,2944,Senior Site Reliability Engineer,0,SRE
+06_icu_nurse,302,RN Medsurg Float Pool PRN,2,"med-surg RN, held previously"
+06_icu_nurse,3474,Cardiovascular ICU Registered Nurse,2,CVICU RN
+06_icu_nurse,621,RN Neurovascular ICU - Seasonal,2,neuro ICU RN
+06_icu_nurse,3225,RN PreOp PRN,2,pre-op RN (J7)
+06_icu_nurse,515,RN Specialty PRN - CVTICU,2,CVTICU RN
+06_icu_nurse,2411,"Senior Software Engineer, Client Implementations",0,SWE
+06_icu_nurse,1056,CVICU Nurse,2,CVICU RN
+06_icu_nurse,2996,"Senior Flight Software Platform Engineer, Embedded C/C++, Air Dominance & Strike",0,flight software
+06_icu_nurse,2313,"Software Engineer ll, Data Platform",0,SWE
+06_icu_nurse,2997,"Flight Software Platform Engineer, Embedded C/C++, Air Dominance & Strike",0,flight software
+06_icu_nurse,802,Surgical ICU Registered Nurse,2,SICU RN
+06_icu_nurse,3254,Pediatrics ICU- Registered Nurse,2,"PICU RN, has PALS (J7, uncertain)"
+06_icu_nurse,2356,"Senior Machine Learning Engineer, Recommendations",0,ML eng
+06_icu_nurse,3033,"Director of Air Maneuver Dominance & Maritime, International Trade Compliance",0,trade compliance director
+06_icu_nurse,835,RN Registered Nurse Charge CNC CVICU,1,charge RN = 1 up (J7)
+06_icu_nurse,2939,"Director of Air Maneuver Dominance & Maritime, International Trade Compliance",0,trade compliance director
+06_icu_nurse,507,RN NVICU,2,neuro ICU RN
+06_icu_nurse,708,Registered Nurse CV Neuro ICU,2,CV neuro ICU RN
+06_icu_nurse,3411,Registered Nurse RN Operating Room CVOR,0,requires OR circulating experience (J7)
+07_cdl_driver,3034,"Chief Engineer, Fury Development",0,engineering
+07_cdl_driver,2506,"Staff Machine Learning Engineer (Modeling), Support",0,ML
+07_cdl_driver,2672,"Mission Operations Product Manager, Group 5 Mission Autonomy",0,PM
+07_cdl_driver,733,Hazmat - CDL-A Owner Operator - 1yr EXP Required - OTR - Tanker - H/N Endorsements Required - Action Resources,0,owner-operator only (J9)
+07_cdl_driver,2138,"Staff Platform Engineer, Service Infrastructure",0,engineering
+07_cdl_driver,2821,"Staff Software Engineer, Core Infrastructure",0,engineering
+07_cdl_driver,892,Class A CDL Company Driver - 1yr EXP Required - Regional - Reefer - Purdy Brothers Trucking,2,CDL-A company driver
+07_cdl_driver,2819,"Senior Mission Systems Engineer, C2 Networking, Air Dominance & Strike, Active Clearance",0,engineering
+07_cdl_driver,2171,"Chief Engineer, Advanced Effects",0,engineering
+07_cdl_driver,309,Hazmat - CDL-A Company Driver - 1yr EXP Required - Regional - Tanker - $1.2k - $2k per week - H/N Endorsements Required - Quality Carriers,2,"hazmat/tanker company driver, has H/N"
+07_cdl_driver,3330,Class A CDL Owner Operator - 6mo EXP Required - Regional - UACL Logistics,0,owner-operator only (J9)
+07_cdl_driver,3483,Class A CDL Owner Operator - 1yr EXP Required - OTR - Dry Van - $160k - $200k per year - Forward Air,0,owner-operator only (J9)
+07_cdl_driver,3494,Hazmat - CDL-A Company Driver - 1yr EXP Required - Regional - Tanker - $1.2k - $2k per week - H/N Endorsements Required - Quality Carriers,2,"hazmat/tanker company driver, has H/N"
+07_cdl_driver,2421,"Director of Platform Management for Simulation, Evaluation & Validation",0,director
+07_cdl_driver,3607,Hazmat - CDL-A Owner Operator - 1yr EXP Required - OTR - $275k - $300k per year - H/N Endorsements Required - Action Resources,2,posting accepts company drivers (J9)
+07_cdl_driver,260,"Class A CDL Company Driver - 1yr EXP Required - Regional - ArcBest II: ABF Freight - Carlisle, KCMO, Mount Vernon, Sauk Village, SLC, Seattle",2,CDL-A linehaul company driver
+07_cdl_driver,269,"Regional Truck Driver Company - 1yr EXP Required - ArcBest II: ABF Freight - Carlisle, KCMO, Mount Vernon, Sauk Village, SLC, Seattle",2,CDL-A company driver
+07_cdl_driver,3008,"Chief Engineer, Autonomous Airpower",0,engineering
+07_cdl_driver,813,CDL A Delivery Truck Driver,2,CDL-A delivery
+07_cdl_driver,804,Truck Driver Company - 2yrs EXP Required - Local - EASE Expedited,2,"company truck driver, 2 yrs req met"
+07_cdl_driver,2822,"Staff Software Engineer, Core Infrastructure",0,engineering
+07_cdl_driver,3123,Regional Truck Driver Owner Operator - 6mo EXP Required - Dry Van - UACL Logistics,0,owner-operator only (J9)
+08_chef,2087,Commis Chef,0,"commis = junior, 2 down"
+08_chef,1687,Senior Chef De Partie,1,"senior CDP = mid, 1 down"
+08_chef,1761,Deputy Head Chef - Llandudno,2,posting is junior sous = sous level
+08_chef,3033,"Director of Air Maneuver Dominance & Maritime, International Trade Compliance",0,compliance
+08_chef,2873,"Senior AI Software Engineer, Risk - Insurance Claims Management",0,SWE
+08_chef,2939,"Director of Air Maneuver Dominance & Maritime, International Trade Compliance",0,compliance
+08_chef,2872,"Senior AI Software Engineer, Risk - Insurance Claims Management",0,SWE
+08_chef,1695,Sous Chef,2,sous chef
+08_chef,3172,Executive Chef 4,1,executive chef = 1 up
+08_chef,3005,Lead Machine Learning Engineer - ML Infrastructure,0,ML
+08_chef,1539,Apprentice Chef - no experience required,0,apprentice = 2 down
+08_chef,2712,"Manager, Scaled Abuse Countermeasures and Research",0,trust & safety mgr
+08_chef,1792,Head Chef,1,head chef = 1 up
+08_chef,931,Line Cook,0,line cook = 2 down
+08_chef,2421,"Director of Platform Management for Simulation, Evaluation & Validation",0,director
+08_chef,2759,"Distinguished Engineer, Agentic SDLC & Non‑Linear Productivity",0,engineering
+08_chef,677,Cook II - Main Kitchen,0,cook II = 2 down
+08_chef,3122,Executive Chef 3,1,executive chef = 1 up
+08_chef,1712,Sous Chef,2,sous chef
+08_chef,2495,"Chief Architect, EW",0,engineering
+08_chef,26,Head of Creative Studio &amp; Brand Operations YOUNG,0,creative head
+08_chef,1784,2nd Chef,2,2nd chef = sous level (J8)
+08_chef,770,Cook II,0,cook II = 2 down
+08_chef,1694,Senior sous,2,sous chef
+08_chef,1839,Sous Chef,2,"sous chef, all levels"
+09_lifecycle_marketing,62,Brand Executive,0,"brand marketing, junior"
+09_lifecycle_marketing,2624,"Senior Analytics Engineer, Finance",0,analytics eng
+09_lifecycle_marketing,2726,"Staff Software Engineer, Machine Learning ",0,ML eng
+09_lifecycle_marketing,2699,"Senior Software Engineer, Data Centralization & Storage",0,SWE
+09_lifecycle_marketing,1698,Demand Generation Manager,0,"demand gen = acquisition, not lifecycle (J4)"
+09_lifecycle_marketing,2516,Enterprise Technical Architect,0,architect
+09_lifecycle_marketing,89,CRM & Lifecycle Manager,2,"CRM & lifecycle, 5+ yrs"
+09_lifecycle_marketing,2675,"Staff Engineer, ML/AI Platform",0,ML platform
+09_lifecycle_marketing,2375,Senior Marketing Analytics Manager,0,marketing analytics family
+09_lifecycle_marketing,2760,"Senior Software Engineer, Identity",0,SWE
+09_lifecycle_marketing,2391,"Senior Data Scientist, CX Analytics",0,data science
+09_lifecycle_marketing,2173,Staff Data Scientist,0,data science
+09_lifecycle_marketing,2276,Senior Business Systems Engineer (Agentic Search) - Tavily,0,business systems eng
+09_lifecycle_marketing,2268,"Staff Machine Learning Engineer, CustomerLake (ML/LLM)",0,ML eng
+09_lifecycle_marketing,2151,Staff Software Engineer - Expert Contributor Lifecycle,0,SWE
+09_lifecycle_marketing,2856,"Senior Data Science Manager, Marketing",0,DS manager
+09_lifecycle_marketing,2412,Staff Data Engineer,0,data eng
+09_lifecycle_marketing,2289,Technical Web Lead,0,web eng
+09_lifecycle_marketing,2668,"Senior Software Engineer, ML/AI Platform",0,SWE
+09_lifecycle_marketing,2843,"Senior Software Engineer, Onsite Customer Growth",0,SWE
+09_lifecycle_marketing,2947,Senior Software Engineer - Expert Contributor Lifecycle,0,SWE
+10_nurse_to_health_data,3698,RN Cath Lab PRN,0,RN = not target family (J3)
+10_nurse_to_health_data,2932,Head of Finance Systems & Automation,0,finance systems head
+10_nurse_to_health_data,2313,"Software Engineer ll, Data Platform",0,data platform SWE
+10_nurse_to_health_data,2895,Senior Data Scientist - Shopping Experience (Search),0,"senior data scientist, 2 up + different family"
+10_nurse_to_health_data,2202,Senior Data Integration Analyst,0,senior analyst = 2 levels up
+10_nurse_to_health_data,324,RN Registered Nurse PCU,0,RN (J3)
+10_nurse_to_health_data,2624,"Senior Analytics Engineer, Finance",0,analytics eng senior
+10_nurse_to_health_data,507,RN NVICU,0,RN (J3)
+10_nurse_to_health_data,2894,Senior Data Scientist - Shopping Experience (Search),0,senior data scientist
+10_nurse_to_health_data,2585,Lead Forward Deployed Fullstack Engineer,0,SWE
+10_nurse_to_health_data,930,Registered Nurse RN Emergency Room,0,RN (J3)
+10_nurse_to_health_data,928,Registered Nurse (RN) - Hiring Now!,0,RN (J3)
+10_nurse_to_health_data,411,Registered Nurse Emergency Department PRN,0,RN (J3)
+10_nurse_to_health_data,2092,Member of Technical Staff - Voice Model,0,ML research
+10_nurse_to_health_data,2214,"Research Engineers, Data",0,research eng
+10_nurse_to_health_data,610,Registered Nurse Emergency FSED NE,0,RN (J3)
+10_nurse_to_health_data,45,Data Analyst Healthcare,1,"healthcare data analyst, unleveled = mid, 1 up"
+10_nurse_to_health_data,291,Registered Nurse Emergency Department PRN,0,RN (J3)
+10_nurse_to_health_data,3244,Oncology Med Surg Registered Nurse,0,RN (J3)
+10_nurse_to_health_data,929,RN Med Surg Diabetic Endo,0,RN (J3)
+10_nurse_to_health_data,2411,"Senior Software Engineer, Client Implementations",0,SWE
