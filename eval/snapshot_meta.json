@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-16T18:41:30+00:00",
+  "dump_file": "dump.sql",
+  "dump_sha256": "f82bb034983d05dcb07307c6a423d5225b29293017b8677fb4f01b2482f99776",
+  "rows_in_dump": 4569,
+  "dropped_without_embedding": 866,
+  "rows_kept": 3703,
+  "kept_by_source": {
+    "adzuna": 2607,
+    "ai_dev_jobs": 996,
+    "remoteok": 100
+  },
+  "latest_last_seen_at": "2026-07-19T02:04:59.959125+00:00"
+}

@@ -1,0 +1,19 @@
+ELENA VASQUEZ-FICT
+Frontend Engineer | Remote (US)
+
+SUMMARY
+Frontend engineer with 3 years building accessible, high-performance React applications.
+
+EXPERIENCE
+Frontend Engineer, Plotwise (analytics SaaS) — 2023–present
+- Rebuilt the dashboard in Next.js and TypeScript; improved Largest Contentful Paint from 4.1s to 1.6s.
+- Built a shared component library with Storybook and design tokens used across 4 product teams.
+- Led WCAG 2.1 AA accessibility fixes.
+Junior Web Developer, Hatch Creative Agency — 2022–2023
+- Built marketing sites and landing pages with React, Tailwind CSS, and a headless CMS.
+
+SKILLS
+TypeScript, JavaScript, React, Next.js, Redux, Tailwind CSS, HTML, CSS, Storybook, Jest, Playwright, Figma, REST and GraphQL APIs, web performance, accessibility
+
+EDUCATION
+Full-Stack Web Development Bootcamp, 2022; B.A. Graphic Design, 2020
