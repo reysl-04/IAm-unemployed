@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { apiFetch } from "../api";
+import { apiFetch, errorMessage } from "../api";
 import { AuthLayout, Field, SubmitButton } from "../components/ui";
 
 export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -15,6 +16,20 @@ export default function Register() {
     e.preventDefault();
     setError("");
     setMessage("");
+
+    // Client-side checks only: they catch typos before a round trip. The backend
+    // still enforces the 8-character minimum (RegisterRequest), since anyone can
+    // call the API without this form. The confirmation never leaves the browser:
+    // the server only needs the password once.
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords don't match.");
+      return;
+    }
+
     setLoading(true);
     try {
       const resp = await apiFetch("/auth/register", {
@@ -25,7 +40,7 @@ export default function Register() {
       if (resp.ok) {
         setMessage(data.message ?? "Account created. Check your email to verify.");
       } else {
-        setError(data.detail ?? "Something went wrong.");
+        setError(errorMessage(data, "Please check your details."));
       }
     } catch {
       setError("Could not reach the server.");
@@ -40,6 +55,12 @@ export default function Register() {
         <Field label="Name" value={name} onChange={setName} />
         <Field label="Email" type="email" value={email} onChange={setEmail} />
         <Field label="Password" type="password" value={password} onChange={setPassword} />
+        <Field
+          label="Confirm password"
+          type="password"
+          value={confirmPassword}
+          onChange={setConfirmPassword}
+        />
         <SubmitButton loading={loading}>Sign up</SubmitButton>
       </form>
       {message && <p className="mt-4 text-sm text-green-600">{message}</p>}

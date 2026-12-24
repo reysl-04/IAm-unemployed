@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { apiFetch } from "../api";
+import { apiFetch, errorMessage } from "../api";
 import { AppHeader } from "../components/AppHeader";
 import { MatchCard, type Match } from "../components/MatchCard";
 
@@ -36,7 +36,7 @@ export default function Dashboard() {
         { method: "POST" },
       );
       if (!urlResp.ok) {
-        throw new Error((await urlResp.json()).detail ?? "Could not get an upload URL.");
+        throw new Error(errorMessage(await urlResp.json(), "Could not get an upload URL."));
       }
       const { resume_id, upload_url } = await urlResp.json();
 

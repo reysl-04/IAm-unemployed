@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiFetch } from "../api";
+import { apiFetch, errorMessage } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { AuthLayout, Field, SubmitButton } from "../components/ui";
 
@@ -28,7 +28,7 @@ export default function Login() {
       } else if (resp.status === 403) {
         setError("Please verify your email before logging in.");
       } else {
-        setError(data.detail ?? "Invalid email or password.");
+        setError(errorMessage(data, "Invalid email or password."));
       }
     } catch {
       setError("Could not reach the server.");
