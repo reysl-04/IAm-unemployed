@@ -39,7 +39,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-lg font-semibold text-slate-900">What it collects</h2>
             <ul className="mt-2 list-disc pl-5 space-y-1">
-              <li>Your email and a hashed password, used only to sign you in.</li>
+              <li>Your name, email, and a hashed password, used only to sign you in.</li>
               <li>The resume PDF you upload.</li>
               <li>
                 Text and a structured profile extracted from that PDF, plus an embedding vector
@@ -62,9 +62,19 @@ export default function Privacy() {
               ))}
             </ul>
             <p className="mt-2 text-sm text-slate-500">
-              These providers process the data to return a result and, per their policies, do not
-              use it to train their models. Once data has been sent to them, it is outside this
-              project's control.
+              Each provider handles data under its own policy, not this project's. Notably,{" "}
+              <a
+                href="https://www.voyageai.com/privacy"
+                target="_blank"
+                rel="noreferrer"
+                className="text-teal-700 hover:underline"
+              >
+                Voyage AI's privacy policy
+              </a>{" "}
+              allows it to use submitted content to improve its models unless the account has
+              opted out, so assume the profile text built from your resume may be used that way.
+              Once data has been sent to a provider, it is outside this project's control. This is
+              one more reason to try it with a sample resume.
             </p>
           </section>
 

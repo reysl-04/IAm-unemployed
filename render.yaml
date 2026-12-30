@@ -1,7 +1,7 @@
 # Render Blueprint, free-tier layout: ONE web service runs BOTH uvicorn and the
 # arq worker in the same container (honcho + Procfile), which avoids Render's paid
 # worker instance. Postgres (Neon) and Redis are external -> set their URLs as secrets.
-# IMPORTANT: enable pgvector on the DB before the first deploy (see DEPLOY.md).
+# Full setup steps and free-tier limits: DEPLOY.md.
 #
 # To split them later (e.g. after upgrading off free), move the worker into its own
 # `type: worker` service with command `arq app.modules.jobs.tasks.tasks.WorkerSettings`.
@@ -67,7 +67,7 @@ envVarGroups:
       - key: ADZUNA_COUNTRIES
         value: '["gb","us"]'
       - key: EMAIL_FROM
-        value: onboarding@resend.dev
+        value: noreply@iamunemployed.app
       # --- cross-site cookie: frontend (Netlify) and API (Render) are different sites ---
       - key: COOKIE_SECURE
         value: "true"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { apiFetch } from "../api";
+import { apiFetch, errorMessage } from "../api";
 import { AuthLayout } from "../components/ui";
 
 export default function VerifyEmail() {
@@ -24,7 +24,7 @@ export default function VerifyEmail() {
           setMessage(data.message ?? "Email verified.");
         } else {
           setStatus("error");
-          setMessage(data.detail ?? "Verification failed.");
+          setMessage(errorMessage(data, "Verification failed."));
         }
       } catch {
         setStatus("error");

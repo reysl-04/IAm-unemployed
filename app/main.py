@@ -49,4 +49,4 @@ app.include_router(matches_router)
 
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
-    return {"Healt": "ok"}
+    return {"status": "ok"}

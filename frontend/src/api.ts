@@ -23,6 +23,15 @@ function buildHeaders(options: RequestInit): Headers {
   return headers;
 }
 
+// FastAPI error bodies are { detail: string } for HTTPException (401, 409, ...)
+// but { detail: [{ loc, msg, type }, ...] } for request-validation failures (422).
+// Pages render this text directly, and rendering an array of objects crashes React,
+// so fall back to a fixed message for anything that isn't a string.
+export function errorMessage(data: unknown, fallback: string): string {
+  const detail = (data as { detail?: unknown } | null)?.detail;
+  return typeof detail === "string" ? detail : fallback;
+}
+
 // Exchange the httpOnly refresh cookie for a fresh access token. Returns true on
 // success. Uses raw fetch (not apiFetch) so it can't recurse on a 401.
 export async function tryRefresh(): Promise<boolean> {

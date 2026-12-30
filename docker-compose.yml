@@ -30,7 +30,7 @@ services:
   api:
     build: 
       context: .
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     image: iam-unemployed-api:latest
     command: uvicorn app.main:app --host 0.0.0.0
     env_file: .env
