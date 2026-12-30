@@ -67,7 +67,7 @@ envVarGroups:
       - key: ADZUNA_COUNTRIES
         value: '["gb","us"]'
       - key: EMAIL_FROM
-        value: onboarding@resend.dev
+        value: noreply@iamunemployed.app
       # --- cross-site cookie: frontend (Netlify) and API (Render) are different sites ---
       - key: COOKIE_SECURE
         value: "true"
